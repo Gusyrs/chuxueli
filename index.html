@@ -14,6 +14,7 @@
 (function(){
   try{
     var href=location.href.split('#')[0];
+    var startUrl=location.origin+location.pathname;
     var scope=location.origin+location.pathname.replace(/[^/]*$/,'');
     var icons=[
       {src:"data:image/webp;base64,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",sizes:"192x192",type:"image/webp",purpose:"any maskable"},
@@ -22,7 +23,7 @@
     var m={
       name:"初雪里",short_name:"初雪里",lang:"zh-CN",
       description:"初雪里——只属于我们的信件、日记与朋友圈。",
-      start_url:href,scope:scope,id:location.pathname,
+      start_url:startUrl,scope:scope,id:startUrl,
       display:"standalone",display_override:["standalone"],
       orientation:"portrait",background_color:"#fbfdfe",theme_color:"#fbfdfe",
       prefer_related_applications:false,icons:icons
@@ -497,6 +498,7 @@ input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-sel
 .msgRow.me .msg{background:var(--me-color,#111);color:#fff;border:1px solid #111}
 .msgRow.ta .msg{background:var(--ta-color,#fff);color:#111;border:1px solid #ddd}
 .stickerMsg{max-width:120px;max-height:120px;border-radius:8px;object-fit:contain}
+.photoMsg{max-width:118px;max-height:148px;border-radius:9px;display:block;object-fit:cover;border:1px solid #ddd;background:#f7f7f7;cursor:pointer}
 .msgMeta{font-size:10px;color:var(--meta-color,#aaa);line-height:1;margin-top:5px;padding:0 2px}
 .bubbleFoot{display:flex;align-items:center;gap:4px;margin-top:2px}
 .dotsBtn{display:inline-block;font-size:14px;color:#aaa;cursor:pointer;padding:0 3px;line-height:1;position:relative;z-index:5;user-select:none;-webkit-user-select:none}
@@ -1705,6 +1707,21 @@ button:not(.ok):not(.doneBtn):not(#sendBtn):not(#plusBtn),.back,.zbtn,.cpToolBtn
 .diaryNote .dnMood{background:rgba(255,255,255,.8)}
 .diaryNote .dnInner,.diaryNote.dnSkinC2 .dnInner{border-bottom-color:#ededed}
 .diaryEmpty{color:#aaa}
+
+/* ===== 聊天搜索 ===== */
+#chatSearchPanel{position:absolute;left:0;right:0;top:53px;z-index:5;background:#fff;display:none;flex-direction:column;max-height:62%;border-bottom:1px solid #eee;box-shadow:0 8px 20px rgba(0,0,0,.06);border-radius:0 0 12px 12px;overflow:hidden}
+#chatSearchPanel.show{display:flex}
+#chatSearchTop{display:flex;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid #eee;flex-shrink:0}
+#chatSearchInput{flex:1;min-width:0;border:1px solid #e3e3e3;border-radius:9px;padding:8px 10px;font-size:13px;outline:none;background:#fff;color:#111;font-family:inherit}
+#chatSearchClose{border:0;background:transparent;color:#111;font-size:18px;line-height:1;padding:2px 5px;cursor:pointer}
+#chatSearchResults{overflow-y:auto;padding:2px 0}
+.chatSearchEmpty{padding:18px 14px;text-align:center;color:#aaa;font-size:12px;line-height:1.7}
+.csItem{padding:9px 12px;border-bottom:1px solid #f3f3f3;cursor:pointer;background:#fff}
+.csItem:active{background:#f7f7f7}
+.csMeta{display:flex;justify-content:space-between;gap:10px;font-size:10px;color:#999;margin-bottom:3px;letter-spacing:.3px}
+.csText{font-size:12px;line-height:1.6;color:#333;word-break:break-word;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.csText mark{background:#111;color:#fff;border-radius:3px;padding:0 2px}
+.msgRow.searchHit .msg{box-shadow:0 0 0 3px rgba(180,150,100,.35)}
 </style></head><body><div id="pwaSplash"><div class="ps3Stage"><div class="ps3Bg"></div><div class="ps3Veil"></div><div class="ps3Center"><div class="ps3Title">初雪里</div><div class="ps3Rule"></div><div class="ps3Sub">一纸未寄出的冬天</div></div><div class="ps3Meta">FIRST SNOW · 2026</div><div class="ps3Snow"></div></div></div><script>
 (function(){var sp=document.getElementById('pwaSplash');if(!sp)return;
 var standalone=false;try{standalone=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||(window.matchMedia&&window.matchMedia('(display-mode: fullscreen)').matches)||window.navigator.standalone===true;}catch(e){}
@@ -1876,6 +1893,10 @@ setTimeout(function(){sp.classList.add('hide');setTimeout(function(){if(sp&&sp.p
         <button id="manageCardsBtn" class="iconTopBtn moreBtn" title="设置">⋯</button>
       </div>
     </div>
+    <div id="chatSearchPanel">
+      <div id="chatSearchTop"><input id="chatSearchInput" type="text" placeholder="搜索聊天记录…" autocomplete="off"><button id="chatSearchClose" aria-label="关闭">×</button></div>
+      <div id="chatSearchResults"></div>
+    </div>
     <div id="chat"></div>
     <div id="drawer">
       <div class="drawerItem" id="drawerRedpacket">红包</div>
@@ -1887,10 +1908,13 @@ setTimeout(function(){sp.classList.add('hide');setTimeout(function(){if(sp&&sp.p
       <div class="drawerItem" id="drawerCall">通话</div>
       <div class="drawerItem" id="drawerSticker">表情包</div>
       <div class="drawerItem" id="drawerShop">商店</div>
+      <div class="drawerItem" id="drawerPhoto">照片</div>
+      <div class="drawerItem" id="drawerSearch">搜索</div>
       <div class="drawerItem" id="drawerBeauty">美化</div>
     </div>
     <div id="stickerPick"></div>
     <div id="inputArea">
+      <input type="file" id="chatPhotoFile" accept="image/*" multiple style="display:none">
       <div id="quoteBar"><span class="qtext"></span><span class="qclose">×</span></div>
       <div class="inputLine">
         <button id="plusBtn">+</button>
@@ -4398,6 +4422,7 @@ function msgPreview(m){
   if(!m)return '';
   if(m.recalled)return '[已撤回]';
   if(m.type==='sticker')return '[表情包]';
+  if(m.type==='photo')return '[照片]';
   if(m.type==='redpacket')return '[红包]';
   if(m.type==='transfer')return '[转账]';
   if(m.type==='gift')return '[礼物] '+(m.giftName||'');
@@ -4459,7 +4484,7 @@ function wrapRow(m,inner,idx){
   var meta=metaLine(m);foot.appendChild(meta);
   var dots=document.createElement('span');dots.className='dotsBtn';dots.textContent='…';
   dots.addEventListener('click',function(e){e.stopPropagation();e.preventDefault();openActions(idx);});
-  foot.appendChild(dots);wrap.appendChild(foot);r.appendChild(im);r.appendChild(wrap);return r;
+  foot.appendChild(dots);wrap.appendChild(foot);r.appendChild(im);r.appendChild(wrap);r.dataset.midx=String(idx);return r;
 }
 function buildAny(m,idx){
   if(m.type==='loc'){
@@ -4579,6 +4604,7 @@ function zCard(cfg){
     var gc=zCard({skin:zSkinGift(),kind:(profile.taName||'TA')+' 想送你',state:(m.offerStatus==='pending'?'待领取':(m.cardStatus||'')),title:m.goodsName||'礼物',sub:'x'+m.qty+' · ¥'+fmt(m.amount),note:(m.note?'留言：'+m.note:''),acts:goActs});
     return wrapRow(m,gc,idx);
   }
+  if(m.type==='photo'){var ph=document.createElement('img');ph.className='photoMsg';ph.src=m.url;ph.onclick=function(){openChatPhoto(m.url);};return wrapRow(m,ph,idx);}
   if(m.type==='sticker'){var s=document.createElement('img');s.className='stickerMsg';s.src=m.url;return wrapRow(m,s,idx);}
   if(m.type==='survey'){
     var qs=m.questions||[];
@@ -4651,7 +4677,7 @@ function pushMsg(o){
   /* 不再自动截断：聊天记录永久保留，仅在用户主动删除时减少 */
   save('zika_chat_history',chatHistory);
   renderChat();
-  if(msg.from==='me'&&(msg.type==='text'||msg.type==='sticker'||msg.type==='daiCard'||msg.type==='redpacket'||msg.type==='transfer'||msg.type==='gift'||msg.type==='check'||msg.type==='survey'||msg.type==='giftRecvCard'||msg.type==='checkReplyCard'))markRead(msg);
+  if(msg.from==='me'&&(msg.type==='text'||msg.type==='sticker'||msg.type==='daiCard'||msg.type==='redpacket'||msg.type==='transfer'||msg.type==='gift'||msg.type==='check'||msg.type==='survey'||msg.type==='giftRecvCard'||msg.type==='checkReplyCard'||msg.type==='photo'))markRead(msg);
   if(msg.from==='ta'&&msg.type!=='sys'){maybeToast(msg);if($('home').classList.contains('hide')){unreadData.chat++;saveUnread();}}
   if(msg.from==='me'||msg.from==='ta') sparkMarkSpeak(msg.from);
   if(msg.from==='me'||msg.from==='ta') screenMaybeTrigger();
@@ -4682,6 +4708,20 @@ function send(){
   var q=quoteMsg?msgPreview(quoteMsg):null;quoteMsg=null;renderQuoteBar();
   pushMsg({from:'me',type:'text',text:v,quote:q});i.value='';closeDrawer();typingOn=true;renderChat();reply();
   afterUserAction();
+}
+function sendChatPhotos(e){
+  var files=Array.prototype.slice.call((e.target&&e.target.files)||[]).filter(function(f){return f&&/^image\//.test(f.type);});
+  var input=e.target;
+  if(!files.length){if(input)input.value='';return;}
+  var q=quoteMsg?msgPreview(quoteMsg):null;quoteMsg=null;renderQuoteBar();closeDrawer();
+  var left=files.length,added=0;
+  files.forEach(function(f){
+    readImage(f,1200,function(data){
+      if(data){pushMsg({from:'me',type:'photo',url:data,quote:q});added++;}
+      left--;
+      if(left<=0){if(input)input.value='';if(added){typingOn=true;reply();afterUserAction();}}
+    },0.82);
+  });
 }
 function renderQuoteBar(){var bar=$('quoteBar');if(!bar)return;if(quoteMsg){bar.querySelector('.qtext').textContent='引用：'+msgPreview(quoteMsg);bar.classList.add('show');}else bar.classList.remove('show');}
 function openDrawer(){var d=$('drawer');if(d)d.classList.add('show');}
@@ -5466,8 +5506,8 @@ function fmtT(s){
 function callElapsedSec(){if(call.connectedAt)return Math.max(0,Math.floor((Date.now()-call.connectedAt)/1000));return Math.max(0,Math.floor(call.sec||0));}
 function saveCallState(){
   try{
-    if(!call.active){localStorage.removeItem('zika_call_state');return;}
-    localStorage.setItem('zika_call_state',JSON.stringify({active:true,connected:!!call.connected,dir:call.dir||'out',startedAt:call.startedAt||Date.now(),connectedAt:call.connectedAt||0}));
+    if(!call.active){LS.removeItem('zika_call_state');return;}
+    save('zika_call_state',{v:2,active:true,connected:!!call.connected,dir:call.dir||'out',startedAt:call.startedAt||Date.now(),connectedAt:call.connectedAt||0,updatedAt:Date.now()});
   }catch(e){}
 }
 function callTimerStart(fromSec){
@@ -5480,7 +5520,10 @@ function callTimerStart(fromSec){
 function callTimerStop(){clearInterval(call.timer);call.timer=null;}
 function restoreCallState(){
   var st=null;try{st=load('zika_call_state',null);}catch(e){}
-  if(!st||!st.active||call.active)return;
+  if(!st||st.v!==2||!st.active||call.active){
+    if(st&&st.v!==2){try{LS.removeItem('zika_call_state');}catch(e){}}
+    return;
+  }
   call.active=true;call.connected=!!st.connected;call.dir=st.dir||'out';call.startedAt=st.startedAt||Date.now();call.connectedAt=st.connectedAt||0;
   var ca=$('cAvatar');if(ca)ca.src=profile.taAvatar;var cfa=$('cfAvatar');if(cfa)cfa.src=profile.taAvatar;
   var cn=$('cName');if(cn)cn.textContent=profile.taName;var cfn=$('cfName');if(cfn)cfn.textContent=profile.taName;
@@ -5517,15 +5560,23 @@ function startIncomingCall(){
   var cn=$('cName');if(cn)cn.textContent=profile.taName;var cfn=$('cfName');if(cfn)cfn.textContent=profile.taName;
   var cs=$('cState');if(cs)cs.textContent='来电…';var ct=$('cTime');if(ct)ct.textContent='00:00';var ft=$('cfTime');if(ft)ft.textContent='00:00';renderCallBtns();showCallFull();
 }
-function connectCall(){call.connected=true;call.connectedAt=Date.now();saveCallState();var cs=$('cState');if(cs)cs.textContent='通话中';renderCallBtns();callTimerStart(0);setTimeout(function(){if(!call.active||!call.connected)return;if(Math.random()*100<probs.hangTa)endCall('对方已挂断');},5000+Math.random()*20000);}
+function connectCall(){if(!call.active)return;call.connected=true;call.connectedAt=Date.now();saveCallState();var cs=$('cState');if(cs)cs.textContent='通话中';renderCallBtns();callTimerStart(0);setTimeout(function(){if(!call.active||!call.connected)return;if(Math.random()*100<probs.hangTa)endCall('对方已挂断');},5000+Math.random()*20000);}
 function endCall(reason){
-  if(!call.active)return;
-  var wasConnected=call.connected;var dur=wasConnected?fmtT(call.sec):'';
-  call.active=false;call.connected=false;call.connectedAt=0;call.startedAt=0;callTimerStop();try{localStorage.removeItem('zika_call_state');}catch(e){}
+  var wasActive=call.active,wasConnected=call.connected;
+  var dur=wasConnected?fmtT(callElapsedSec()):'';
+  call.active=false;call.connected=false;call.connectedAt=0;call.startedAt=0;callTimerStop();
+  try{LS.removeItem('zika_call_state');}catch(e){}
   var cf=$('callFull');if(cf)cf.classList.remove('show');var fl=$('callFloat');if(fl)fl.classList.remove('show');
+  if(!wasActive)return;
   if(reason){var txt=wasConnected?'通话结束（'+reason+'，通话时长 '+dur+'）':'通话结束（'+reason+'）';pushMsg({type:'sys',text:txt});}
 }
 function taCallsMe(){if(!Number(probs.active))return;if(call.active)return;if(Math.random()*100>=probs.callMe)return;startIncomingCall();}
+function openChatPhoto(src){
+  var old=document.getElementById('chatPhotoViewer');if(old)old.remove();
+  var box=document.createElement('div');box.id='chatPhotoViewer';box.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:200;display:flex;align-items:center;justify-content:center;padding:18px';
+  var im=document.createElement('img');im.src=src;im.style.cssText='max-width:100%;max-height:100%;border-radius:10px;object-fit:contain';box.appendChild(im);
+  box.onclick=function(){box.remove();};document.body.appendChild(box);
+}
 function showShotFull(src){
   if(!$('momentsPage')||!$('momentsPage').classList.contains('show'))return;
   var old=document.getElementById('shotViewer');if(old)old.remove();
@@ -6666,13 +6717,16 @@ function svTimeText(ms){
 function svTick(){var e=$('svTime');if(e)e.textContent=svTimeText(Date.now()-shareViewStart);}
 function saveShareViewState(){
   try{
-    if(!shareViewActive){localStorage.removeItem('zika_share_view_state');return;}
-    localStorage.setItem('zika_share_view_state',JSON.stringify({active:true,start:shareViewStart||Date.now()}));
+    if(!shareViewActive){LS.removeItem('zika_share_view_state');return;}
+    save('zika_share_view_state',{v:2,active:true,start:shareViewStart||Date.now(),updatedAt:Date.now()});
   }catch(e){}
 }
 function restoreShareViewState(){
   var st=null;try{st=load('zika_share_view_state',null);}catch(e){}
-  if(!st||!st.active||shareViewActive)return;
+  if(!st||st.v!==2||!st.active||shareViewActive){
+    if(st&&st.v!==2){try{LS.removeItem('zika_share_view_state');}catch(e){}}
+    return;
+  }
   var ov=$('shareViewOverlay');if(!ov)return;
   shareActive=true;shareViewActive=true;pendingShareKind='view';shareViewStart=st.start||Date.now();
   var tx=$('svText');if(tx)tx.textContent=screenSet.shareViewBarText||'对方正在观看你的屏幕';
@@ -6741,7 +6795,7 @@ function startShareView(){
 function stopShareView(){
   var ov=$('shareViewOverlay');if(ov)ov.classList.remove('show');
   if(shareViewTimer){clearInterval(shareViewTimer);shareViewTimer=null;}
-  try{localStorage.removeItem('zika_share_view_state');}catch(e){}
+  try{LS.removeItem('zika_share_view_state');}catch(e){}
 }
 var shareCheckTimer=null,scStepIdx=0;
 function scFeedLine(t){
@@ -6809,6 +6863,55 @@ function stopShare(){
   var bar=$('shareBar');if(bar)bar.classList.remove('show');
   if(wasView){pushMsg({type:'sys',text:'你停止了共享屏幕'});}
   else{pushMsg({type:'sys',text:'你把手机拿回来了'});}
+}
+
+
+/* ========== 聊天记录搜索 ========== */
+var chatSearchHits=[];
+function chatSearchDate(t){var d=new Date(t||0);return (d.getMonth()+1)+'月'+d.getDate()+'日 '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);}
+function chatSearchHL(text,q){
+  var safe=esc(text||'');if(!q)return safe;
+  var re=new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');
+  return safe.replace(re,'<mark>$1</mark>');
+}
+function renderChatSearch(){
+  var box=$('chatSearchResults');if(!box)return;
+  var q=($('chatSearchInput')?$('chatSearchInput').value:'').trim();
+  box.innerHTML='';chatSearchHits=[];
+  if(!q){box.innerHTML='<div class="chatSearchEmpty">输入关键词，搜索你们的聊天记录</div>';return;}
+  var qq=q.toLowerCase();
+  chatHistory.forEach(function(m,idx){
+    if(!m||m.type==='sys'||m.recalled)return;
+    var txt=msgPreview(m)||'';if(!txt)return;
+    if(txt.toLowerCase().indexOf(qq)<0)return;
+    chatSearchHits.push({m:m,idx:idx,txt:txt});
+  });
+  if(!chatSearchHits.length){box.innerHTML='<div class="chatSearchEmpty">没有找到包含「'+esc(q)+'」的消息</div>';return;}
+  var total=chatSearchHits.length;
+  chatSearchHits.slice(0,80).forEach(function(h){
+    var d=document.createElement('div');d.className='csItem';
+    d.innerHTML='<div class="csMeta"><span>'+(h.m.from==='me'?'我':esc(profile.taName||'TA'))+'</span><span>'+chatSearchDate(h.m.time)+'</span></div><div class="csText">'+chatSearchHL(h.txt,q)+'</div>';
+    d.onclick=function(){jumpToChatMessage(h.idx);};
+    box.appendChild(d);
+  });
+  if(total>80){var more=document.createElement('div');more.className='chatSearchEmpty';more.textContent='还有 '+(total-80)+' 条结果，输入更具体的关键词试试';box.appendChild(more);}
+}
+function openChatSearch(){closeDrawer();var p=$('chatSearchPanel');if(!p)return;p.classList.add('show');var i=$('chatSearchInput');if(i){i.focus();}renderChatSearch();}
+function closeChatSearch(){var p=$('chatSearchPanel');if(p)p.classList.remove('show');}
+function jumpToChatMessage(idx){
+  closeChatSearch();
+  __chatRenderLimit=Math.max(__chatRenderLimit,chatHistory.length-idx+40);
+  renderChat(true);
+  setTimeout(function(){
+    var box=$('chat'),row=box?box.querySelector('.msgRow[data-midx="'+idx+'"]'):null;
+    if(!box||!row)return;
+    box.scrollTop=Math.max(0,row.offsetTop-box.clientHeight/2+row.offsetHeight/2);
+    row.classList.add('searchHit');setTimeout(function(){row.classList.remove('searchHit');},1800);
+  },80);
+}
+function bindChatSearch(){
+  if($('chatSearchClose'))$('chatSearchClose').onclick=closeChatSearch;
+  if($('chatSearchInput')){$('chatSearchInput').addEventListener('input',renderChatSearch);$('chatSearchInput').addEventListener('keydown',function(e){if(e.key==='Escape')closeChatSearch();});}
 }
 
 /* ========== 未读角标 / 顶栏 ========== */
@@ -7037,6 +7140,8 @@ function bindBeauty(){
     $('beautyMask').classList.add('show');
   }
   if($('drawerShop'))$('drawerShop').onclick=function(){closeDrawer();window.__shopFromChat=true;$('shopPage').classList.add('show');renderShop();};
+    if($('drawerPhoto'))$('drawerPhoto').onclick=function(){closeDrawer();if($('chatPhotoFile'))$('chatPhotoFile').click();};
+    if($('drawerSearch'))$('drawerSearch').onclick=openChatSearch;
   if($('drawerBeauty'))$('drawerBeauty').onclick=function(){closeDrawer();setTimeout(function(){try{openBeautyPanel();if(window.__initColorPickers)window.__initColorPickers();}catch(e){console.error(e);}},160);};
   if($('manageCardsBtn'))$('manageCardsBtn').onclick=function(){
     $('pActiveOn').checked=!!Number(probs.active);
@@ -7665,6 +7770,7 @@ var __domReady=function(){
     if($('lsBegSend'))$('lsBegSend').onclick=begUnlock;
     if($('lsBegInput'))$('lsBegInput').addEventListener('keydown',function(e){if(e.key==='Enter')begUnlock();});
     if($('sendBtn'))$('sendBtn').onclick=send;
+    if($('chatPhotoFile'))$('chatPhotoFile').onchange=sendChatPhotos;
     if($('msgInput'))$('msgInput').addEventListener('keydown',function(e){if(e.key==='Enter')send();});
     if($('backHome'))$('backHome').onclick=function(){
       var home=$('home');if(home)home.classList.remove('hide');
@@ -8022,6 +8128,7 @@ var __domReady=function(){
     if($('ssAddSave'))$('ssAddSave').onclick=function(){var em=($('ssAddEmoji').value||'').trim();var price=parseInt($('ssAddPrice').value);if(!em){alert('输入贴纸字符');return;}if(!isFinite(price)||price<0)price=20;sparkShop.push({id:'sp'+Date.now(),emoji:em,name:em,price:price});save('zika_spark_shop',sparkShop);$('sparkStkMask').classList.remove('show');renderSparkShop();};
     if($('sparkTopBadge'))$('sparkTopBadge').onclick=function(){if(!spark.adopted){alert('还没有领养小火花');return;}$('home').classList.add('hide');$('sparkDetailPage').classList.add('show');renderSparkDetail();};
   }catch(e){console.error('bind2',e);}
+  try{bindChatSearch();}catch(e){}
   try{restoreCallState();}catch(e){}
   try{restoreShareViewState();}catch(e){}
   try{renderTopbar();}catch(e){}
