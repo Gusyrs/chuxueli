@@ -25,7 +25,7 @@
       description:"初雪里——只属于我们的信件、日记与朋友圈。",
       start_url:startUrl,scope:scope,id:startUrl,
       display:"standalone",display_override:["standalone"],
-      orientation:"portrait",background_color:"#fbfdfe",theme_color:"#fbfdfe",
+      orientation:"portrait",background_color:"#edf4f8",theme_color:"#edf4f8",
       prefer_related_applications:false,icons:icons
     };
     var l=document.createElement('link');l.rel='manifest';l.href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify(m));document.head.appendChild(l);
@@ -1424,7 +1424,9 @@ button:not(.ok):not(.doneBtn):not(#sendBtn):not(#plusBtn),.back,.zbtn,.cpToolBtn
 #lockScreen .lsLive i{width:6px;height:6px;border-radius:50%;background:#7f9bb3;animation:lsLive 2.2s infinite}
 @keyframes lsLive{0%{box-shadow:0 0 0 0 rgba(127,155,179,.35)}70%{box-shadow:0 0 0 8px rgba(127,155,179,0)}100%{box-shadow:0 0 0 0 rgba(127,155,179,0)}}
 /* 同屏邀请：从来电红黑改成一张雾面卡片 */
-#shareInvite{background:linear-gradient(160deg,#eaf2f6 0%,#f9fbfc 52%,#e4edf2 100%)!important;color:#24333f!important;padding:22px!important}
+#shareInvite{background:transparent!important;color:#24333f!important;padding:0 18px!important;justify-content:flex-start!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#shareInvite .siSheet{margin-top:54px!important;border-radius:0 0 24px 24px!important;animation:siTopIn .3s cubic-bezier(.2,.8,.2,1) both!important}
+@keyframes siTopIn{0%{opacity:0;transform:translateY(-18px)}100%{opacity:1;transform:none}}
 #shareInvite:before{content:"";position:absolute;top:-90px;left:-70px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(164,190,206,.35),rgba(164,190,206,0) 68%);filter:blur(6px);pointer-events:none}
 #shareInvite .siAv{width:86px;height:86px;border:1px solid rgba(127,155,179,.5)!important;box-shadow:0 8px 28px rgba(95,120,140,.18)!important;background:radial-gradient(circle at 35% 28%,#ffffff,#dce9f0 72%)}
 #shareInvite .siName{color:#223440!important;font-size:20px;font-weight:600;letter-spacing:1px}
@@ -1435,6 +1437,20 @@ button:not(.ok):not(.doneBtn):not(#sendBtn):not(#plusBtn),.back,.zbtn,.cpToolBtn
 #shareInvite .siBtn .lb{color:#5f7789!important}
 #shareInvite .siAccept .circle{background:#6f9b86!important;box-shadow:0 8px 22px rgba(111,155,134,.28)!important}
 #shareInvite .siReject .circle{background:#b35050!important;box-shadow:0 8px 22px rgba(179,80,80,.22)!important}
+/* 同屏警示：顶部弹层内的返回、紧急删除、被拦截提示 */
+#shareInvite .siSheet{padding-top:46px!important}
+#shareInvite .siBack{position:absolute;left:16px;top:14px;z-index:4;border:0;background:transparent;padding:4px 6px;color:#8fa0ac;font-family:inherit;font-size:11px;letter-spacing:.5px;cursor:pointer}
+#shareInvite .siBtns{gap:30px!important;margin-top:30px!important}
+#shareInvite .siDelete{display:block;width:100%;height:42px;margin-top:15px;border:1px solid rgba(179,80,80,.34);border-radius:11px;background:rgba(255,255,255,.46);color:#985858;font-family:inherit;font-size:11.5px;line-height:1.2;letter-spacing:.5px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+#shareInvite .siDelete small{display:block;margin-top:2px;font-size:9px;letter-spacing:.3px;color:#b18a85}
+#shareInvite .siDelete:active{background:rgba(179,80,80,.08)}
+.siBackWarn{position:fixed;inset:0;z-index:1200;display:none;align-items:center;justify-content:center;padding:26px;background:rgba(233,241,246,.82);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+.siBackWarn.show{display:flex}
+.siBackCard{width:100%;max-width:292px;padding:23px 21px 19px;border:1px solid rgba(127,155,179,.34);border-radius:16px;background:linear-gradient(180deg,#ffffff,#f2f7fa);box-shadow:0 22px 60px rgba(49,75,94,.24);text-align:left}
+.siBackCard .sbTag{display:flex;justify-content:space-between;font-size:8px;letter-spacing:1.6px;color:#a27872;padding-bottom:10px;border-bottom:1px solid rgba(179,80,80,.18)}
+.siBackCard h2{margin:17px 0 0;font-size:26px;font-weight:600;line-height:1.4;letter-spacing:1px;color:#24333f}
+.siBackCard p{margin:8px 0 0;font-size:11.5px;line-height:1.85;letter-spacing:.3px;color:#718491}
+.siBackCard button{width:100%;height:42px;margin-top:17px;border:0;border-radius:11px;background:#314b5e;color:#fff;font-family:inherit;font-size:12px;letter-spacing:1px;cursor:pointer}
 #shareBar{background:rgba(255,255,255,.86)!important;color:#45677f!important;border-bottom:1px solid rgba(127,155,179,.22);backdrop-filter:blur(12px);box-shadow:0 2px 10px rgba(95,120,140,.08)!important}
 #shareBar .sbDot{background:#7f9bb3!important}
 #shareBar .sbStop{border-color:#9fb4c7!important;background:rgba(255,255,255,.7)!important;color:#45677f!important}
@@ -1606,21 +1622,34 @@ button:not(.ok):not(.doneBtn):not(#sendBtn):not(#plusBtn),.back,.zbtn,.cpToolBtn
 @keyframes svBlink{0%,45%{opacity:1}55%,100%{opacity:.35}}
 
 
-/* ===== PWA 开屏 · B 霜窗雾花 ===== */
-#pwaSplash{position:fixed;inset:0;z-index:99999;background:#f8fbfd;color:#22333d;font-family:"Noto Sans SC","PingFang SC","Helvetica Neue",Arial,sans-serif;overflow:hidden;transition:opacity .55s ease,visibility .55s ease}
+/* ===== PWA 开屏 · 雪屋海报（初雪里） ===== */
+#pwaSplash{position:fixed;inset:0;z-index:99999;background:#edf4f8;color:#22333d;font-family:"Noto Sans SC","PingFang SC","Helvetica Neue",Arial,sans-serif;overflow:hidden;transition:opacity .55s ease,visibility .55s ease}
 #pwaSplash.hide{opacity:0;visibility:hidden;pointer-events:none}
-#pwaSplash .ps3Stage{position:absolute;left:50%;top:0;transform:translateX(-50%);width:100%;max-width:430px;height:100%;overflow:hidden;z-index:1;background:#f8fbfd}
-#pwaSplash .ps3Bg{position:absolute;inset:0;background:#f8fbfd url("https://aka.doubaocdn.com/s/TYb5U8diU0") center/cover no-repeat;z-index:0}
-#pwaSplash .ps3Veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(251,253,254,.03),rgba(251,253,254,.10) 38%,rgba(251,253,254,.78) 76%,#fbfdfe 100%);z-index:2;pointer-events:none}
-#pwaSplash .ps3Center{position:absolute;left:50%;bottom:22.5%;transform:translateX(-50%);width:100%;text-align:center;z-index:5}
-#pwaSplash .ps3Title{font-size:clamp(26px,7.4vw,30px);font-weight:400;letter-spacing:.28em;line-height:1.2;color:#1f303a;text-indent:.28em;text-shadow:0 1px 10px rgba(255,255,255,.85)}
-#pwaSplash .ps3Rule{width:24px;height:1px;background:rgba(58,88,101,.34);margin:18px auto 14px}
-#pwaSplash .ps3Sub{font-size:10px;font-weight:400;letter-spacing:.2em;color:rgba(42,70,82,.72);text-shadow:0 1px 8px rgba(255,255,255,.8)}
-#pwaSplash .ps3Meta{position:absolute;left:0;right:0;bottom:5.6%;text-align:center;font-family:"Helvetica Neue",Arial,sans-serif;font-size:8px;letter-spacing:.24em;color:rgba(52,80,92,.44);z-index:5}
-#pwaSplash .ps3Snow{position:absolute;inset:0;z-index:8;pointer-events:none;overflow:hidden}
-#pwaSplash .ps3Flake{position:absolute;top:-4%;border-radius:50%;background:rgba(255,255,255,.95);box-shadow:0 1px 2px rgba(113,139,155,.28),0 0 4px rgba(255,255,255,.8);animation:ps3Fall linear infinite;will-change:transform}
-@keyframes ps3Fall{0%{transform:translate3d(0,-10vh,0) rotate(0deg)}100%{transform:translate3d(var(--drift),112vh,0) rotate(220deg)}}
-@media (prefers-reduced-motion:reduce){#pwaSplash .ps3Flake{animation:none;opacity:.32}}
+#pwaSplash .psStage{position:absolute;left:50%;top:0;transform:translateX(-50%);width:100%;max-width:430px;height:100%;overflow:hidden;z-index:1;background:#edf4f8}
+#pwaSplash .psBg{position:absolute;inset:0;background:#edf4f8 url("https://aka.doubaocdn.com/s/wvyvssKJxh") center top/cover no-repeat;filter:blur(.7px) brightness(1.04) saturate(.62);z-index:0}
+#pwaSplash .psBrand{position:absolute;z-index:24;left:0;right:0;top:2.8%;text-align:center}
+#pwaSplash .psBrandLine{display:flex;align-items:center;padding:0 26px;font-family:"Courier New",monospace;font-size:8.5px;letter-spacing:.26em;color:rgba(22,35,42,.78)}
+#pwaSplash .psBrandLine i{flex:1;height:1px;background:rgba(38,63,77,.24);margin:0 14px}
+#pwaSplash .psTitleWrap{position:absolute;z-index:23;left:50%;top:6.15%;transform:translateX(-50%);width:66.7%;height:17.5%}
+#pwaSplash .psTitleImg{display:block;width:76.9%;height:auto;margin:0 auto;filter:drop-shadow(0 1px 0 rgba(255,255,255,.35));opacity:0;animation:psTitleIn 3.4s .15s cubic-bezier(.16,.7,.2,1) both}
+#pwaSplash .psSeal{position:absolute;right:5.4%;bottom:16%;display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(148,66,58,.72);box-shadow:inset 0 0 0 2px rgba(148,66,58,.10);font-family:'ChuXueKai','KaiTi','STKaiti',serif;font-size:9px;line-height:1;color:rgba(148,66,58,.86);transform:rotate(8deg);opacity:0;animation:psSealIn 1.8s 1.5s ease both}
+#pwaSplash .psPinyin{position:absolute;z-index:23;left:0;right:0;top:26.05%;text-align:center;font-family:'Courier New',monospace;font-size:7.5px;letter-spacing:.5em;text-indent:.5em;color:rgba(23,37,44,.55);opacity:0;animation:psSoftIn 1.8s 1.1s ease both}
+#pwaSplash .psCard{position:absolute;z-index:20;left:0;top:27.84%;width:100%;height:31.75%;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 15%,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 15%,#000 82%,transparent 100%);opacity:0;animation:psCardIn 2.4s .55s ease both}
+#pwaSplash .psCard img{display:block;width:100%;height:100%;object-fit:cover}
+#pwaSplash .psShade{position:absolute;z-index:25;left:-10%;top:56.6%;width:120%;height:43.4%;background:radial-gradient(ellipse at 50% 54%,rgba(9,23,35,.82) 0%,rgba(9,23,35,.62) 42%,rgba(9,23,35,.20) 74%,rgba(9,23,35,0) 92%);pointer-events:none}
+#pwaSplash .psQuote{position:absolute;z-index:26;left:11.54%;top:59.24%;width:76.92%;height:36.61%;opacity:0;animation:psQuoteIn 2.4s 2.2s ease both}
+#pwaSplash .psQuote img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 1px 4px rgba(4,12,20,.9)) drop-shadow(0 0 16px rgba(4,12,20,.45))}
+#pwaSplash .psEnter{position:absolute;z-index:30;right:22px;bottom:26px;font-size:9px;letter-spacing:.3em;writing-mode:vertical-rl;color:rgba(255,255,255,.9);border-right:1px solid rgba(255,255,255,.35);padding-right:8px;text-shadow:0 1px 6px rgba(10,24,34,.5)}
+#pwaSplash .psSign{position:absolute;z-index:30;left:24px;bottom:28px;font-family:"Courier New",monospace;font-size:7.5px;letter-spacing:.22em;color:rgba(255,255,255,.68);text-shadow:0 1px 5px rgba(10,24,34,.45)}
+#pwaSplash .psSnow{position:absolute;inset:0;z-index:31;pointer-events:none;overflow:hidden}
+#pwaSplash .psFlake{position:absolute;top:-4%;border-radius:50%;background:rgba(255,255,255,.95);box-shadow:0 1px 2px rgba(113,139,155,.28),0 0 4px rgba(255,255,255,.8);animation:psFall linear infinite;will-change:transform}
+@keyframes psFall{0%{transform:translate3d(0,-10vh,0) rotate(0deg)}100%{transform:translate3d(var(--drift),112vh,0) rotate(220deg)}}
+@keyframes psTitleIn{0%{opacity:0;filter:blur(13px);transform:translateY(10px) scale(.985)}100%{opacity:1;filter:blur(0);transform:none}}
+@keyframes psSealIn{0%{opacity:0;transform:rotate(8deg) scale(.65)}100%{opacity:1;transform:rotate(8deg) scale(1)}}
+@keyframes psSoftIn{0%{opacity:0;transform:translateY(5px)}100%{opacity:1;transform:none}}
+@keyframes psCardIn{0%{opacity:0;filter:blur(10px);transform:translateY(16px) scale(.97)}100%{opacity:1;filter:blur(0);transform:none}}
+@keyframes psQuoteIn{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#pwaSplash .psFlake{animation:none;opacity:.32}#pwaSplash .psTitleImg,#pwaSplash .psSeal,#pwaSplash .psPinyin,#pwaSplash .psCard,#pwaSplash .psQuote{animation:none;opacity:1}}
 
 
 /* ===== 信箱 / 日记本 · INS 简约白 ===== */
@@ -1722,12 +1751,465 @@ button:not(.ok):not(.doneBtn):not(#sendBtn):not(#plusBtn),.back,.zbtn,.cpToolBtn
 .csText{font-size:12px;line-height:1.6;color:#333;word-break:break-word;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .csText mark{background:#111;color:#fff;border-radius:3px;padding:0 2px}
 .msgRow.searchHit .msg{box-shadow:0 0 0 3px rgba(180,150,100,.35)}
-</style></head><body><div id="pwaSplash"><div class="ps3Stage"><div class="ps3Bg"></div><div class="ps3Veil"></div><div class="ps3Center"><div class="ps3Title">初雪里</div><div class="ps3Rule"></div><div class="ps3Sub">一纸未寄出的冬天</div></div><div class="ps3Meta">FIRST SNOW · 2026</div><div class="ps3Snow"></div></div></div><script>
+
+</style><style id="dark-pages-2026-12-02">
+/* ================= 锁机整页 · 深色沉浸版 ================= */
+#lockScreen{position:absolute!important;inset:0!important;z-index:900!important;display:none!important;flex-direction:column!important;padding:0!important;overflow:hidden!important;background:#05080a!important;color:#eef2f2!important;font-family:"Noto Sans CJK SC","PingFang SC",sans-serif!important}
+#lockScreen.show{display:block!important}
+#lockScreen{text-align:left!important}
+#lockScreen .lkBg,#lockScreen .lkVei,#lockScreen .lkGrain,#lockScreen .lkMain,#lockScreen .lkStatus{position:absolute!important}
+#lockScreen .lkMain{width:auto!important;left:25px!important;right:25px!important}
+#lockScreen .lkHead,#lockScreen .lkHead h1,#lockScreen .lkSub,#lockScreen .lkSys,#lockScreen .lkKicker,#lockScreen .lkTimer{text-align:left!important}
+#lockScreen .lkHead h1{width:100%}
+#lockScreen .lkBg{position:absolute;inset:-3%;background:url("https://aka.doubaocdn.com/s/9STCUJhUVb") center/cover no-repeat;filter:blur(1.4px) brightness(1.05) saturate(.68);transform:scale(1.07)}
+#lockScreen .lkVei{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,7,9,.56) 0%,rgba(3,7,9,.14) 31%,rgba(3,7,9,.86) 100%),radial-gradient(80% 50% at 50% 42%,rgba(107,139,150,.10),transparent 70%)}
+#lockScreen .lkGrain{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.14;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");mix-blend-mode:overlay}
+#lockScreen .lkStatus{position:absolute;z-index:20;top:11px;left:22px;right:21px;display:flex;justify-content:space-between;align-items:center;font-family:"SFMono-Regular","Roboto Mono","Courier New",monospace;font-size:9.5px;letter-spacing:1px;color:rgba(255,255,255,.52)}
+#lockScreen .lkStatus .lkSrc{display:flex;align-items:center;gap:9px}
+#lockScreen .lkBat{width:18px;height:9px;border:1px solid rgba(255,255,255,.4);border-radius:2px;position:relative;display:inline-block}
+#lockScreen .lkBat:before{content:"";position:absolute;left:2px;top:2px;bottom:2px;width:9px;background:rgba(255,255,255,.62);border-radius:1px}
+#lockScreen .lkBat:after{content:"";position:absolute;right:-4px;top:3px;width:2px;height:3px;background:rgba(255,255,255,.4);border-radius:0 1px 1px 0}
+#lockScreen .lkMain{position:absolute;z-index:15;left:25px;right:25px;top:76px;bottom:20px;display:flex;flex-direction:column}
+#lockScreen .lkSys{display:flex;justify-content:space-between;align-items:center;font-family:"SFMono-Regular","Roboto Mono","Courier New",monospace;font-size:8px;letter-spacing:.18em;color:rgba(229,239,241,.4)}
+#lockScreen .lkLive{display:inline-flex;align-items:center;gap:7px;color:rgba(235,241,242,.68)}
+#lockScreen .lkLive i{width:5px;height:5px;border-radius:50%;background:#b3423a;box-shadow:0 0 0 0 rgba(179,66,58,.45);animation:lkDot 2.4s infinite}
+@keyframes lkDot{0%,100%{box-shadow:0 0 0 0 rgba(179,66,58,.36)}56%{box-shadow:0 0 0 8px rgba(179,66,58,0)}}
+#lockScreen .lkHead{margin-top:30px}
+#lockScreen .lkKicker{font-family:"SFMono-Regular","Roboto Mono","Courier New",monospace;font-size:8px;letter-spacing:.3em;color:rgba(185,205,210,.5);margin-bottom:12px}
+#lockScreen .lkHead h1{margin:0;font-family:"Noto Serif CJK SC","Songti SC","STSong",serif;font-size:37px;font-weight:500;line-height:1.38;letter-spacing:.045em;color:#edf2f2;text-shadow:0 2px 22px rgba(0,0,0,.55)}
+#lockScreen .lkSoft{color:rgba(237,242,242,.56);font-size:20px;letter-spacing:.1em;padding:0 2px}
+#lockScreen .lkTa{font-family:"Noto Sans CJK SC","PingFang SC",sans-serif;font-size:32px;font-weight:700;letter-spacing:.04em;color:#fff;text-shadow:0 0 24px rgba(173,199,209,.18)}
+#lockScreen .lkStop{display:inline-block;margin-top:9px;padding-bottom:5px;border-bottom:1px solid rgba(179,66,58,.56);font-size:41px;line-height:1.2;letter-spacing:.11em;color:#f0ded9;text-shadow:0 0 28px rgba(179,66,58,.14)}
+#lockScreen .lkHair{height:1px;margin:20px 0 16px;background:linear-gradient(90deg,rgba(190,210,215,.45),rgba(190,210,215,.06));position:relative}
+#lockScreen .lkHair:after{content:"";position:absolute;left:0;top:-2px;width:34px;height:5px;border-top:1px solid rgba(179,66,58,.7);border-bottom:1px solid rgba(179,66,58,.24)}
+#lockScreen .lkSub{margin:0;font-size:12px;line-height:2;letter-spacing:.1em;color:rgba(216,228,230,.54)}
+#lockScreen .lkTimer{display:flex;align-items:center;gap:12px;margin-top:21px;padding:10px 0;border-top:1px solid rgba(204,220,225,.16);border-bottom:1px solid rgba(204,220,225,.16)}
+#lockScreen .lkTimer span{font-family:"SFMono-Regular","Roboto Mono","Courier New",monospace;font-size:8px;letter-spacing:.25em;color:rgba(199,215,220,.46)}
+#lockScreen .lkTimer b{font-family:"SFMono-Regular","Roboto Mono","Courier New",monospace;font-size:22px;font-weight:400;letter-spacing:.08em;color:#edf3f3}
+#lockScreen .lkTimer em{margin-left:auto;font-family:"Noto Serif CJK SC","Songti SC",serif;font-style:normal;font-size:10px;letter-spacing:.16em;color:rgba(186,205,210,.5)}
+#lockScreen .lkLog{display:flex;flex-direction:column;gap:6px;align-items:flex-start;max-width:305px;margin-top:15px;overflow-y:auto;flex:0 1 auto}
+#lockScreen .lsBegMsg{max-width:100%;border-left:2px solid rgba(150,179,190,.38);padding:5px 0 5px 10px;font-size:11.5px;line-height:1.6;letter-spacing:.04em;color:rgba(222,234,235,.62);background:none!important;border-radius:0!important}
+#lockScreen .lsBegMsg.ta:nth-child(2){color:rgba(232,239,240,.76)}
+#lockScreen .lsBegMsg.ta:last-child{color:rgba(243,236,233,.92);border-left-color:rgba(179,66,58,.72)}
+#lockScreen .lsBegMsg.ta{background:transparent!important;border:0!important;border-left:2px solid rgba(150,179,190,.38)!important;border-radius:0!important;padding:5px 0 5px 10px!important;color:rgba(222,234,235,.62)!important;font-size:11.5px!important;line-height:1.6!important}
+#lockScreen .lsBegMsg.ta:nth-child(2){color:rgba(232,239,240,.76)!important}
+#lockScreen .lsBegMsg.me{background:transparent!important;border:0!important;border-right:2px solid rgba(179,66,58,.42)!important;border-radius:0!important;padding:5px 10px 5px 0!important;color:rgba(240,222,217,.78)!important;font-size:11px!important;line-height:1.6!important;text-align:right!important}
+#lockScreen .lsBegMsg.me{align-self:flex-end;border-left:0;border-right:2px solid rgba(179,66,58,.42);padding:5px 10px 5px 0;color:rgba(240,222,217,.78);text-align:right}
+#lockScreen .lkSpacer{flex:1;min-height:10px}
+#lockScreen .lkEntry{padding-top:8px;flex:0 0 auto}
+#lockScreen .lkHint{display:flex;justify-content:space-between;font-family:"SFMono-Regular","Roboto Mono","Courier New",monospace;font-size:7.5px;letter-spacing:.14em;color:rgba(192,210,214,.35);margin-bottom:9px}
+#lockScreen .lkRow{display:flex;gap:8px;align-items:stretch}
+#lockScreen #lsBegInput{flex:1;min-width:0;height:47px;border:1px solid rgba(204,221,225,.22);border-radius:0;background:rgba(2,6,8,.42);padding:0 13px;color:#ecf2f2;font-family:inherit;font-size:12px;outline:none;letter-spacing:.04em;backdrop-filter:blur(8px)}
+#lockScreen #lsBegInput::placeholder{color:rgba(198,215,219,.38)}
+#lockScreen #lsBegInput:focus{border-color:rgba(188,208,214,.5);background:rgba(2,6,8,.6)}
+#lockScreen #lsBegSend{flex:0 0 71px;height:47px;border:1px solid rgba(234,241,242,.72);background:#edf2f2;color:#0b1114;font-family:"Noto Serif CJK SC","Songti SC",serif;font-size:12px;letter-spacing:.16em;cursor:pointer;border-radius:0}
+#lockScreen .lkFoot{margin-top:12px;font-size:10px;line-height:1.8;letter-spacing:.06em;color:rgba(197,213,217,.38)}
+#lockScreen #lsDate,#lockScreen #lsClock{display:none!important}
+
+/* 锁机警告 · 深色弹窗 */
+#lockScreen #lockWarn{position:absolute!important;inset:0!important;left:0!important;top:0!important;width:auto!important;max-width:none!important;transform:none!important;z-index:1002!important;display:none!important;align-items:center!important;justify-content:center!important;padding:24px!important;background:rgba(3,5,7,.58)!important;backdrop-filter:blur(6px)!important;-webkit-backdrop-filter:blur(6px)!important}
+#lockScreen #lockWarn.show{display:flex!important;animation:lwFade .22s ease both}
+@keyframes lwFade{from{opacity:0}to{opacity:1}}
+#lockScreen #lockWarn .lwBox{position:relative!important;width:100%!important;max-width:340px!important;margin:0!important;padding:19px 18px 16px!important;border:1px solid rgba(179,66,58,.38)!important;background:linear-gradient(180deg,rgba(15,8,8,.97),rgba(6,5,6,.98))!important;box-shadow:0 30px 90px rgba(0,0,0,.7),inset 0 0 44px rgba(179,66,58,.06)!important;border-radius:0!important;text-align:left!important;overflow:hidden!important}
+#lockScreen #lockWarn .lwGlyph{position:absolute;z-index:1;right:8px;top:52px;font-family:"Noto Serif CJK SC","Songti SC",serif;font-size:70px;line-height:1;letter-spacing:.1em;writing-mode:vertical-rl;color:rgba(179,66,58,.12);pointer-events:none}
+#lockScreen #lockWarn .lwTag{position:relative;z-index:2;display:flex;align-items:center;gap:8px;font-family:"SFMono-Regular","Roboto Mono","Courier New",monospace;font-size:7.5px;letter-spacing:.18em;color:rgba(236,221,217,.56);padding-bottom:10px;border-bottom:1px solid rgba(179,66,58,.3)}
+#lockScreen #lockWarn .lwTag b{margin-left:auto;color:#c35c51;font-weight:500}
+#lockScreen #lockWarn .lwDot{width:5px;height:5px;border-radius:50%;background:#b3423a}
+#lockScreen #lockWarn .lwOverline{position:relative;z-index:2;font-family:"SFMono-Regular","Roboto Mono","Courier New",monospace;font-size:7.5px;letter-spacing:.18em;color:rgba(220,196,191,.42);margin-top:22px;margin-bottom:9px}
+#lockScreen #lockWarn .lwTitle{position:relative;z-index:2;margin:0!important;font-family:"Noto Serif CJK SC","Songti SC",serif!important;font-size:31px!important;font-weight:500!important;line-height:1.45!important;letter-spacing:.05em!important;color:#f1eae7!important;text-align:left!important;text-shadow:none!important}
+#lockScreen #lockWarn .lwText{position:relative;z-index:2;margin:14px 0 0!important;font-size:11.5px!important;line-height:1.9!important;letter-spacing:.05em!important;color:rgba(226,211,207,.58)!important;white-space:normal!important}
+#lockScreen #lockWarn .lwText b{color:#e1b2a8!important;font-family:"SFMono-Regular","Roboto Mono","Courier New",monospace;font-weight:400;font-size:13px}
+#lockScreen #lockWarn .lwLog{position:relative;z-index:2;display:flex;justify-content:space-between;margin-top:14px;padding:8px 0;border-top:1px solid rgba(204,191,187,.13);border-bottom:1px solid rgba(204,191,187,.13);font-family:"SFMono-Regular","Roboto Mono","Courier New",monospace;font-size:7px;letter-spacing:.12em;color:rgba(207,188,183,.38)}
+#lockScreen #lockWarn .lwNote{margin-top:10px;padding-left:9px;border-left:2px solid rgba(179,66,58,.7);font-size:10.5px;line-height:1.8;letter-spacing:.03em;color:rgba(226,203,197,.64)}
+#lockScreen #lockWarn .lwBtns{display:flex;flex-direction:column;gap:7px;margin-top:17px}
+#lockScreen #lockWarn #lwBack{height:48px;border:1px solid rgba(239,232,229,.7);background:#eee9e7;color:#120d0d;font-family:"Noto Serif CJK SC","Songti SC",serif;font-size:13px;letter-spacing:.18em;cursor:pointer;border-radius:0}
+#lockScreen #lockWarn #lwBeg{height:25px;border:0;background:transparent;color:rgba(220,199,194,.46);font-family:"Noto Sans CJK SC","PingFang SC",sans-serif;font-size:9px;letter-spacing:.1em;cursor:pointer}
+#lockScreen #lockWarn .lwFoot{text-align:center;font-family:"SFMono-Regular","Roboto Mono","Courier New",monospace;font-size:6.5px;letter-spacing:.13em;color:rgba(205,184,178,.25);margin-top:7px}
+#lockScreen #lockWarn .lwCount{display:none!important}
+
+/* ================= 强制同屏 · 深色顶部弹层 ================= */
+#shareInvite{position:absolute!important;left:0!important;right:0!important;top:0!important;bottom:auto!important;height:auto!important;z-index:800!important;display:none!important;padding:0!important;background:transparent!important;color:#eceeee!important;overflow:visible;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#shareInvite.show{display:block!important}
+#shareInvite .svModal{position:relative;left:auto;right:auto;top:auto;width:calc(100% - 44px);max-width:340px;max-height:calc(100% - 36px);box-sizing:border-box;overflow-y:auto;margin:22px auto 0;padding:17px 16px 15px;text-align:left;background:rgba(105,106,108,.96);border:1px solid rgba(179,66,58,.45);border-radius:14px;box-shadow:0 18px 52px rgba(0,0,0,.24),inset 0 2px 0 rgba(179,66,58,.55);backdrop-filter:blur(18px) brightness(.9);-webkit-backdrop-filter:blur(18px) brightness(.9);animation:svDrop .24s cubic-bezier(.2,.8,.25,1) both}
+@keyframes svDrop{0%{transform:translateY(-104%);opacity:.72}100%{transform:translateY(0);opacity:1}}
+#shareInvite .svTop{display:flex;align-items:center;gap:7px;padding-bottom:8px;border-bottom:1px solid rgba(208,174,166,.25);font-family:"SFMono-Regular","Roboto Mono","Courier New",monospace;font-size:7px;letter-spacing:.13em;color:rgba(246,235,232,.78)}
+#shareInvite .svTop button{flex:0 0 auto;width:38px;height:30px;border:1px solid rgba(240,232,229,.22);background:rgba(255,255,255,.075);display:flex;align-items:center;justify-content:center;padding:0;color:rgba(250,240,237,.78);font-family:inherit;font-size:8px;letter-spacing:.04em;cursor:pointer}
+#shareInvite .svTop i{width:5px;height:5px;border-radius:50%;background:#c24b41}
+#shareInvite .svTop b{margin-left:auto;color:#cc6b5d;font-weight:500}
+#shareInvite .svKicker{margin-top:9px;font-size:9px;letter-spacing:.12em;color:#d98a7c}
+#shareInvite h1{margin:4px 0 0;font-family:"Noto Serif CJK SC","Songti SC","STSong",serif;font-size:31px;font-weight:500;line-height:1.25;letter-spacing:.05em;color:#f5f3f0;text-shadow:0 3px 18px rgba(0,0,0,.22)}
+#shareInvite .svSub{margin:6px 0 0;font-size:10.5px;line-height:1.65;letter-spacing:.05em;color:rgba(239,240,241,.72)}
+#shareInvite .svBox{margin-top:10px;padding:8px 10px 7px 10px;border-left:2px solid #b3423a;background:linear-gradient(90deg,rgba(166,83,72,.32),rgba(166,83,72,.13));backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+#shareInvite .svBox div{font-family:"SFMono-Regular","Roboto Mono","Courier New",monospace;font-size:6.5px;letter-spacing:.14em;color:#e6a395;margin-bottom:4px}
+#shareInvite .svBox p{margin:0;font-size:9.5px;line-height:1.65;letter-spacing:.04em;color:rgba(246,235,232,.82)}
+#shareInvite .svAccept,#shareInvite .svDelete,#shareInvite .svReject{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;padding:0 12px;cursor:pointer}
+#shareInvite .svAccept{height:47px;margin-top:10px;border:1px solid rgba(239,243,242,.72);background:#eef2f1;color:#0a1113}
+#shareInvite .svAccept span{font-family:"Noto Serif CJK SC","Songti SC",serif;font-size:13px;letter-spacing:.13em}
+#shareInvite .svAccept small{font-family:"SFMono-Regular","Roboto Mono","Courier New",monospace;font-size:7px;letter-spacing:.1em;color:#5e6e72}
+#shareInvite .svDelete{height:42px;margin-top:6px;border:1px solid rgba(179,66,58,.55)!important;background:rgba(22,20,20,.62)!important;color:rgba(244,226,222,.9)!important;backdrop-filter:blur(8px)!important;-webkit-backdrop-filter:blur(8px)!important}
+#shareInvite .svDelete span{font-family:"Noto Serif CJK SC","Songti SC",serif;font-size:11.5px;letter-spacing:.1em}
+#shareInvite .svDelete small{font-family:"SFMono-Regular","Roboto Mono","Courier New",monospace;font-size:6.5px;letter-spacing:.06em;color:rgba(202,117,104,.6)}
+#shareInvite .svReject{height:39px;margin-top:6px;border:1px solid rgba(240,232,229,.2)!important;background:rgba(255,255,255,.055)!important;color:rgba(240,232,229,.8)!important}
+#shareInvite .svReject span{font-family:"Noto Serif CJK SC","Songti SC",serif;font-size:10.5px;letter-spacing:.12em}
+#shareInvite .svReject small{font-family:"SFMono-Regular","Roboto Mono","Courier New",monospace;font-size:6.5px;letter-spacing:.06em;color:rgba(210,163,155,.46)}
+#shareInvite .svMicro{text-align:center;font-size:8px;line-height:1.55;letter-spacing:.04em;color:rgba(241,232,229,.5);margin:6px 0 0}
+#shareInvite .siBackWarn{position:fixed!important;inset:0!important;z-index:1200!important;display:none!important;align-items:center!important;justify-content:center!important;padding:26px!important;background:rgba(2,4,6,.64)!important;backdrop-filter:blur(3px)!important;-webkit-backdrop-filter:blur(3px)!important}
+#shareInvite .siBackWarn.show{display:flex!important}
+#shareInvite .siBackCard{width:292px;max-width:100%;padding:23px 21px 19px;border:1px solid rgba(179,66,58,.45);background:linear-gradient(180deg,rgba(16,9,9,.98),rgba(5,4,5,.99));box-shadow:0 26px 80px rgba(0,0,0,.62);text-align:left}
+#shareInvite .siBackCard .sbTag{display:flex;justify-content:space-between;font-family:"SFMono-Regular","Roboto Mono","Courier New",monospace;font-size:7px;letter-spacing:.14em;color:rgba(204,146,138,.56);padding-bottom:10px;border-bottom:1px solid rgba(179,66,58,.2)}
+#shareInvite .siBackCard h2{margin:19px 0 0;font-family:"Noto Serif CJK SC","Songti SC",serif;font-size:31px;font-weight:500;line-height:1.4;letter-spacing:.05em;color:#f0e2de}
+#shareInvite .siBackCard p{margin:9px 0 0;font-size:10.5px;line-height:1.8;letter-spacing:.04em;color:rgba(228,203,198,.62)}
+#shareInvite .siBackCard button{width:100%;height:39px;margin-top:16px;border:1px solid rgba(226,214,210,.5);background:#e9e2df;color:#130b0b;font-family:"Noto Serif CJK SC","Songti SC",serif;font-size:11px;letter-spacing:.14em;cursor:pointer}
+
+/* 同屏弹窗 · 缩小卡片 */
+#shareInvite{padding:18px 15px 0!important;box-sizing:border-box}
+#shareInvite .svModal{width:calc(100% - 44px)!important;max-width:340px!important;margin:8px auto 0!important;padding:16px 15px 15px!important;border-radius:15px!important}
+#shareInvite .svTop{gap:8px!important;padding-bottom:8px!important;font-size:7.2px!important}
+#shareInvite .svTop button{width:38px!important;height:31px!important;font-size:7.5px!important}
+#shareInvite .svKicker{margin-top:11px!important;font-size:9px!important}
+#shareInvite h1{font-size:34px!important;line-height:1.2!important;margin-top:4px!important}
+#shareInvite .svSub{margin-top:6px!important;font-size:10.5px!important;line-height:1.65!important}
+#shareInvite .svBox{margin-top:10px!important;padding:8px 9px 8px 10px!important}
+#shareInvite .svBox p{font-size:9.5px!important;line-height:1.65!important}
+#shareInvite .svAccept{height:50px!important;margin-top:9px!important}
+#shareInvite .svAccept span{font-size:13px!important}
+#shareInvite .svDelete{height:42px!important;margin-top:6px!important}
+#shareInvite .svDelete span{font-size:11.5px!important}
+#shareInvite .svReject{height:40px!important;margin-top:6px!important}
+#shareInvite .svReject span{font-size:10.5px!important}
+#shareInvite .svMicro{font-size:8px!important;margin-top:7px!important}
+
+/* ================= 同屏中 · 深色接管页 ================= */
+#shareTakeover{position:absolute!important;inset:0!important;z-index:860!important;display:none!important;flex-direction:column!important;padding:0!important;overflow:hidden!important;background:#050809!important;color:#edf2f2!important}
+#shareTakeover.show{display:flex!important}
+#shareTakeover .tvBg{position:absolute;inset:0;background:radial-gradient(90% 50% at 80% 0%,rgba(70,101,112,.2),transparent 64%),linear-gradient(180deg,#081013,#040708 58%,#030506)}
+#shareTakeover .tvLines{position:absolute;inset:0;opacity:.22;background-image:linear-gradient(rgba(123,153,163,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(123,153,163,.06) 1px,transparent 1px);background-size:100% 67px,65px 100%}
+#shareTakeover .tvStatus{position:absolute;z-index:20;top:11px;left:21px;right:20px;display:flex;justify-content:space-between;align-items:center;font-family:"SFMono-Regular","Roboto Mono","Courier New",monospace;font-size:9.5px;letter-spacing:1px;color:rgba(255,255,255,.52)}
+#shareTakeover .tvLive{position:absolute;z-index:18;left:0;right:0;top:43px;height:34px;display:flex;align-items:center;padding:0 21px;border-top:1px solid rgba(179,66,58,.32);border-bottom:1px solid rgba(179,66,58,.18);background:rgba(8,5,5,.28);font-family:"SFMono-Regular","Roboto Mono","Courier New",monospace;font-size:8px;letter-spacing:.16em;color:rgba(235,218,214,.7)}
+#shareTakeover .tvLive i{width:5px;height:5px;border-radius:50%;background:#c24b41;margin-right:8px;animation:tvDot 1.3s infinite}
+@keyframes tvDot{0%,100%{opacity:1}50%{opacity:.35}}
+#shareTakeover .tvLive b{color:#e0aaa1;font-weight:500;margin-left:8px}
+#shareTakeover .tvLive .tvClock{margin-left:auto;color:rgba(206,219,221,.5)}
+#shareTakeover .tvTakeBack{flex:0 0 auto;margin-left:9px;height:22px;padding:0 7px;border:1px solid rgba(199,217,221,.32);background:rgba(255,255,255,.05);color:rgba(232,240,241,.78);font-family:"SFMono-Regular","Roboto Mono","Courier New",monospace;font-size:7.5px;letter-spacing:.08em;cursor:pointer}
+#shareTakeover .tvMain{position:absolute;z-index:16;left:21px;right:21px;top:99px;bottom:19px;display:flex;flex-direction:column}
+#shareTakeover .tvKicker{font-family:"SFMono-Regular","Roboto Mono","Courier New",monospace;font-size:8px;letter-spacing:.2em;color:rgba(168,191,197,.46);margin-bottom:9px}
+#shareTakeover .tvMain h1{margin:0;font-family:"Noto Serif CJK SC","Songti SC","STSong",serif;font-size:40px;font-weight:500;line-height:1.25;letter-spacing:.05em;color:#edf2f2}
+#shareTakeover .tvSub{margin:10px 0 0;font-size:11.5px;line-height:1.8;letter-spacing:.06em;color:rgba(215,228,230,.49)}
+#shareTakeover .tvMirror{position:relative;margin-top:21px;height:279px;border:1px solid rgba(199,217,221,.2);background:linear-gradient(160deg,#0a1114,#060a0c);overflow:hidden;box-shadow:0 16px 50px rgba(0,0,0,.3);flex:0 0 auto}
+#shareTakeover .tvMirrorTop{height:32px;display:flex;align-items:center;justify-content:space-between;padding:0 11px;border-bottom:1px solid rgba(199,217,221,.13);font-family:"SFMono-Regular","Roboto Mono","Courier New",monospace;font-size:7.5px;letter-spacing:.12em;color:rgba(183,205,210,.4)}
+#shareTakeover .tvMirrorTop b{color:rgba(202,220,223,.64);font-weight:400;letter-spacing:.08em}
+#shareTakeover #stDesk{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:18px 6px!important;padding:22px 14px 0!important;height:auto!important;border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important}
+#shareTakeover #stDesk .stIcon{display:flex!important;flex-direction:column;align-items:center!important;justify-content:flex-start!important;gap:6px!important;opacity:.65!important;transform:none!important;transition:.35s}
+#shareTakeover #stDesk .stBox{width:46px!important;height:46px!important;border:1px solid rgba(173,198,204,.26)!important;border-radius:0!important;background:rgba(220,232,234,.08)!important;display:flex!important;align-items:center!important;justify-content:center!important;font-family:"Noto Serif CJK SC","Songti SC",serif!important;font-size:12px!important;color:#b5cbd1!important;box-shadow:none!important}
+#shareTakeover #stDesk .stIcon b{font-size:7.5px!important;font-weight:400!important;letter-spacing:.05em!important;color:rgba(183,204,209,.53)!important}
+#shareTakeover #stDesk .stIcon.on{opacity:1!important;transform:none!important}
+#shareTakeover #stDesk .stIcon.on .stBox{border-color:rgba(225,235,236,.75)!important;background:rgba(225,235,236,.13)!important;box-shadow:0 0 0 3px rgba(179,66,58,.13),0 0 25px rgba(205,229,233,.06)!important;color:#f0f4f4!important}
+#shareTakeover #stDesk .stIcon.on b{color:#dfeaec!important}
+#shareTakeover .stHand{position:absolute!important;left:68px!important;top:127px!important;width:36px!important;height:36px!important;border:1px solid rgba(223,235,237,.62)!important;border-radius:50%!important;background:transparent!important;box-shadow:0 0 0 7px rgba(179,66,58,.08)!important;pointer-events:none!important;z-index:5}
+#shareTakeover .stHand:before,#shareTakeover .stHand:after{content:"";position:absolute;background:rgba(215,231,233,.4)}
+#shareTakeover .stHand:before{width:7px;height:1px;left:-4px;top:16px}
+#shareTakeover .stHand:after{width:1px;height:7px;left:16px;top:-4px}
+#shareTakeover .stHand:after{background:rgba(215,231,233,.4)}
+#shareTakeover .stHand i{display:none}
+#shareTakeover .tvScan{position:absolute;left:0;right:0;height:58px;top:32px;background:linear-gradient(180deg,transparent,rgba(147,176,184,.15),transparent);animation:tvScan 5s linear infinite;pointer-events:none}
+@keyframes tvScan{0%{transform:translateY(-58px)}100%{transform:translateY(247px)}}
+#shareTakeover .tvMirrorFoot{position:absolute;left:0;right:0;bottom:0;height:38px;padding:0 11px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(199,217,221,.13);font-family:"SFMono-Regular","Roboto Mono","Courier New",monospace;font-size:7.5px;letter-spacing:.1em;color:rgba(183,205,210,.34)}
+#shareTakeover .tvMirrorFoot b{color:rgba(217,230,232,.64);font-weight:400}
+#shareTakeover .tvWatch{margin-top:15px;display:flex;flex-direction:column;border-top:1px solid rgba(199,217,221,.12);flex:0 0 auto}
+#shareTakeover .tvWitem{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(199,217,221,.09);font-size:10px;line-height:1.5;color:rgba(203,219,222,.45)}
+#shareTakeover .tvWitem span{font-family:"SFMono-Regular","Roboto Mono","Courier New",monospace;font-size:7px;color:rgba(181,203,208,.28);width:14px}
+#shareTakeover .tvWitem b{font-weight:400;flex:1}
+#shareTakeover .tvWitem em{font-family:"SFMono-Regular","Roboto Mono","Courier New",monospace;font-style:normal;font-size:7px;letter-spacing:.06em;color:rgba(185,204,208,.28)}
+#shareTakeover .tvWitem.on{color:rgba(233,240,240,.78)}
+#shareTakeover .tvWitem.on em{color:#cf8177}
+#shareTakeover .stChat{display:none!important;margin-top:9px;max-height:82px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;flex:0 0 auto}
+#shareTakeover .stMsg{font-size:10.5px;line-height:1.6;color:rgba(215,230,232,.58);padding:2px 0 2px 9px;border-left:1px solid rgba(179,66,58,.4)}
+#shareTakeover .stMsg.me{align-self:flex-end;border-left:0;border-right:1px solid rgba(199,217,221,.25);text-align:right;color:rgba(230,238,239,.78)}
+#shareTakeover .tvSpacer{flex:1;min-height:6px}
+#shareTakeover .tvEntry{border-top:1px solid rgba(199,217,221,.15);padding-top:10px;flex:0 0 auto}
+#shareTakeover .tvLabel{font-family:"SFMono-Regular","Roboto Mono","Courier New",monospace;font-size:7.5px;letter-spacing:.14em;color:rgba(195,213,217,.38);margin-bottom:8px}
+#shareTakeover .tvRow{display:flex;gap:7px}
+#shareTakeover #stInput{flex:1;min-width:0;height:45px;border:1px solid rgba(199,217,221,.18);background:rgba(255,255,255,.04);padding:0 12px;color:#e9f1f2;font-family:inherit;font-size:11.5px;outline:none;border-radius:0}
+#shareTakeover #stInput::placeholder{color:rgba(188,207,211,.3)}
+#shareTakeover #stSend{flex:0 0 61px;height:45px;border:1px solid rgba(223,235,236,.55);background:#e9eff0;color:#0b1113;font-family:"Noto Serif CJK SC","Songti SC",serif;font-size:11px;letter-spacing:.12em;cursor:pointer;border-radius:0}
+#shareTakeover .tvExitRow{display:none!important}
+#shareTakeover #stExit{flex:0 0 auto;width:auto!important;height:22px!important;padding:0 0 2px!important;border:0!important;border-bottom:1px solid rgba(199,217,221,.26)!important;border-radius:0!important;background:transparent!important;color:rgba(226,235,236,.48)!important;font-family:"Noto Sans CJK SC","PingFang SC",sans-serif!important;font-size:8px!important;letter-spacing:.12em!important;box-shadow:none!important;cursor:pointer!important}
+#shareTakeover #stPreview{position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden}
+#shareTakeover #stPreview #stPrevTitle{display:none}
+
+/* ================= 不乖 · 惩罚页 ================= */
+#notgood{position:absolute!important;inset:0!important;z-index:1001!important;display:none!important;background:#050708!important;color:#eef2f2!important;overflow:hidden}
+#notgood.show{display:block!important}
+#notgood .ngStatus{position:absolute;z-index:20;top:11px;left:21px;right:20px;display:flex;justify-content:space-between;font-family:"SFMono-Regular","Roboto Mono","Courier New",monospace;font-size:9.5px;letter-spacing:1px;color:rgba(255,255,255,.52)}
+#notgood .ngBg{position:absolute;inset:-4%;background:url("https://aka.doubaocdn.com/s/9STCUJhUVb") center/cover no-repeat;filter:blur(13px) brightness(.28) saturate(.35);transform:scale(1.1)}
+#notgood .ngVeil{position:absolute;inset:0;background:radial-gradient(60% 48% at 50% 48%,rgba(88,19,17,.2),rgba(2,3,4,.82) 74%)}
+#notgood .ngFrame{position:absolute;inset:17px;z-index:12;border:1px solid rgba(179,66,58,.45);box-shadow:inset 0 0 55px rgba(179,66,58,.08)}
+#notgood .ngModal{position:absolute;z-index:16;left:26px;right:26px;top:112px;padding:24px 21px 22px;border:1px solid rgba(179,66,58,.38);background:linear-gradient(180deg,rgba(15,8,8,.94),rgba(6,5,6,.96));box-shadow:0 28px 80px rgba(0,0,0,.65);text-align:left}
+#notgood .ngTop{display:flex;justify-content:space-between;font-family:"SFMono-Regular","Roboto Mono","Courier New",monospace;font-size:7.5px;letter-spacing:.16em;color:rgba(204,146,138,.58);padding-bottom:12px;border-bottom:1px solid rgba(179,66,58,.2)}
+#notgood .ngTop b{color:#c55a50;font-weight:500}
+#notgood .ngGlyph{position:absolute;right:13px;top:53px;font-family:"Noto Serif CJK SC","Songti SC",serif;font-size:83px;line-height:1;writing-mode:vertical-rl;letter-spacing:.1em;color:rgba(179,66,58,.1)}
+#notgood .ngHead{margin-top:33px}
+#notgood .ngKicker{font-family:"SFMono-Regular","Roboto Mono","Courier New",monospace;font-size:8px;letter-spacing:.18em;color:rgba(203,137,128,.62);margin-bottom:12px}
+#notgood h1{margin:0;font-family:"Noto Serif CJK SC","Songti SC",serif;font-size:48px;font-weight:500;line-height:1.25;letter-spacing:.06em;color:#f0e2de;text-shadow:0 0 30px rgba(179,66,58,.08)}
+#notgood .ngBody{margin:19px 0 0;font-size:13px;line-height:2;letter-spacing:.06em;color:rgba(228,203,198,.66)}
+#notgood .ngLog{margin-top:20px;padding:10px 12px;border-left:2px solid rgba(179,66,58,.62);background:rgba(179,66,58,.075);font-family:"SFMono-Regular","Roboto Mono","Courier New",monospace;font-size:8px;line-height:1.8;letter-spacing:.1em;color:rgba(215,161,151,.66)}
+#notgood .ngPunish{margin-top:20px;font-family:"Noto Serif CJK SC","Songti SC",serif;font-size:16px;letter-spacing:.12em;color:#e0a89f}
+#notgood .ngNote{margin:9px 0 0;font-family:"SFMono-Regular","Roboto Mono","Courier New",monospace;font-size:7.5px;letter-spacing:.12em;color:rgba(195,157,151,.36)}
+#notgood .ngBtn{display:block;width:100%;height:48px;margin-top:23px;border:1px solid rgba(226,214,210,.55);background:#e9e2df;color:#130b0b;font-family:"Noto Serif CJK SC","Songti SC",serif;font-size:13px;letter-spacing:.16em;cursor:pointer}
+#notgood .ngFoot{text-align:center;font-family:"SFMono-Regular","Roboto Mono","Courier New",monospace;font-size:7px;letter-spacing:.18em;color:rgba(187,149,143,.28);margin-top:14px}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style id="ins-final-2026">
+/* ===== 初雪里 · 最终 INS 主题整合 ===== */
+/* INS · 同屏弹窗（居中白卡） */
+#shareInvite{position:absolute!important;inset:0!important;height:100%!important;display:none!important;align-items:center!important;justify-content:center!important;padding:20px!important;box-sizing:border-box!important;background:transparent!important;overflow:visible!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#shareInvite.show{display:flex!important}
+#shareInvite .svModal{position:relative!important;width:100%!important;max-width:340px!important;max-height:calc(100% - 24px)!important;margin:0!important;padding:20px 19px 17px!important;box-sizing:border-box!important;overflow-y:auto!important;text-align:left!important;background:#fffdfb!important;border:1px solid #efe5de!important;border-radius:20px!important;box-shadow:0 24px 70px rgba(54,38,30,.16),0 2px 8px rgba(54,38,30,.04)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;color:#1b1714!important;animation:insCardIn .28s cubic-bezier(.2,.8,.2,1) both!important}
+@keyframes insCardIn{0%{transform:translateY(8px) scale(.98);opacity:.5}100%{transform:translateY(0) scale(1);opacity:1}}
+#shareInvite .svTop{gap:8px!important;padding-bottom:12px!important;border-bottom:1px solid #f0e6df!important;font-family:"Noto Sans CJK SC","PingFang SC",sans-serif!important;font-size:7.5px!important;letter-spacing:.12em!important;color:#9b8c84!important}
+#shareInvite .svTop button{width:42px!important;height:30px!important;border:0!important;background:transparent!important;color:#9b8c84!important;font-family:inherit!important;font-size:8px!important;letter-spacing:0!important}
+#shareInvite .svTop i{background:#bd7467!important}
+#shareInvite .svTop b{color:#b46b5d!important}
+#shareInvite .svKicker{margin-top:16px!important;font-family:"Noto Sans CJK SC","PingFang SC",sans-serif!important;font-size:9px!important;letter-spacing:.14em!important;color:#b46b5d!important}
+#shareInvite h1{margin:7px 0 0!important;font-family:"Noto Serif CJK SC","Songti SC",serif!important;font-size:34px!important;font-weight:500!important;line-height:1.25!important;letter-spacing:.04em!important;color:#171310!important;text-shadow:none!important}
+#shareInvite .svSub{margin:8px 0 0!important;font-family:"Noto Sans CJK SC","PingFang SC",sans-serif!important;font-size:10.5px!important;line-height:1.8!important;letter-spacing:.05em!important;color:#8c8078!important}
+#shareInvite .svBox{margin-top:14px!important;padding:11px 12px 10px 13px!important;border:1px solid #f0e4dd!important;border-left:2px solid #bf7a6c!important;border-radius:12px!important;background:#faf5f1!important;box-shadow:none!important;backdrop-filter:none!important}
+#shareInvite .svBox div{font-family:"Noto Sans CJK SC","PingFang SC",sans-serif!important;font-size:8px!important;letter-spacing:.14em!important;color:#b46b5d!important;margin-bottom:6px!important}
+#shareInvite .svBox p{margin:0!important;font-size:9.5px!important;line-height:1.8!important;letter-spacing:.03em!important;color:#544b45!important}
+#shareInvite .svAccept,#shareInvite .svDelete,#shareInvite .svReject{display:flex!important;align-items:center!important;justify-content:space-between!important;width:100%!important;text-align:left!important;padding:0 14px!important;cursor:pointer!important;font-family:inherit!important}
+#shareInvite .svAccept{height:48px!important;margin-top:14px!important;border:1px solid #1d1916!important;border-radius:13px!important;background:#1d1916!important;color:#fffdfb!important}
+#shareInvite .svAccept span{font-family:"Noto Serif CJK SC","Songti SC",serif!important;font-size:13px!important;letter-spacing:.13em!important}
+#shareInvite .svAccept small{font-family:"Noto Sans CJK SC","PingFang SC",sans-serif!important;font-size:7px!important;letter-spacing:.06em!important;color:rgba(255,255,255,.52)!important}
+#shareInvite .svDelete{height:42px!important;margin-top:8px!important;border:1px solid #eadbd4!important;border-radius:13px!important;background:#fffaf7!important;color:#8d5d52!important;backdrop-filter:none!important}
+#shareInvite .svDelete span{font-family:"Noto Serif CJK SC","Songti SC",serif!important;font-size:11px!important;letter-spacing:.1em!important}
+#shareInvite .svDelete small{font-family:"Noto Sans CJK SC","PingFang SC",sans-serif!important;font-size:7px!important;letter-spacing:.04em!important;color:#b38e83!important}
+#shareInvite .svReject{height:38px!important;margin-top:6px!important;border:1px solid transparent!important;border-radius:13px!important;background:transparent!important;color:#a79a93!important}
+#shareInvite .svReject span{font-family:"Noto Serif CJK SC","Songti SC",serif!important;font-size:10.5px!important;letter-spacing:.1em!important}
+#shareInvite .svReject small{font-family:"Noto Sans CJK SC","PingFang SC",sans-serif!important;font-size:7px!important;letter-spacing:.04em!important;color:#b9ada6!important}
+#shareInvite .svMicro{text-align:center!important;font-size:8px!important;line-height:1.6!important;letter-spacing:.04em!important;color:#b0a39b!important;margin:10px 0 0!important}
+/* INS · 同屏接管页 */
+#shareTakeover{background:#f5f0ea!important;color:#211c18!important}
+#shareTakeover .tvBg{background:radial-gradient(80% 52% at 82% 0%,rgba(255,255,255,.92),rgba(245,240,234,0) 64%),linear-gradient(180deg,#f8f4ef 0%,#f2ebe4 55%,#efe7df 100%)!important}
+#shareTakeover .tvLines{opacity:.1!important;background-image:linear-gradient(rgba(126,103,88,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(126,103,88,.08) 1px,transparent 1px)!important;background-size:100% 84px,84px 100%!important}
+#shareTakeover .tvStatus{color:#8b7b70!important;font-size:9px!important}
+#shareTakeover .tvLive{top:45px!important;height:36px!important;border-top:1px solid #e7dbd3!important;border-bottom:1px solid #ece2db!important;background:rgba(255,255,255,.6)!important;color:#8f7f74!important;font-size:7.5px!important;letter-spacing:.14em!important}
+#shareTakeover .tvLive i{background:#bd7467!important}
+#shareTakeover .tvLive b{color:#a05e52!important}
+#shareTakeover .tvLive .tvClock{color:#a89a91!important}
+#shareTakeover .tvTakeBack{margin-left:9px!important;height:22px!important;padding:0 9px!important;border:1px solid #dfd2c9!important;border-radius:999px!important;background:#fffdfb!important;color:#74635a!important;font-size:7px!important;letter-spacing:.06em!important;box-shadow:0 1px 3px rgba(80,60,48,.06)!important}
+#shareTakeover .tvMain{top:99px!important;left:22px!important;right:22px!important;bottom:17px!important}
+#shareTakeover .tvKicker{font-family:"Noto Sans CJK SC","PingFang SC",sans-serif!important;font-size:7.5px!important;letter-spacing:.18em!important;color:#a39185!important;margin-bottom:8px!important}
+#shareTakeover .tvMain h1{font-size:39px!important;line-height:1.22!important;letter-spacing:.04em!important;color:#1e1916!important}
+#shareTakeover .tvSub{margin-top:9px!important;font-size:11px!important;line-height:1.8!important;letter-spacing:.05em!important;color:#81736a!important}
+#shareTakeover .tvMirror{margin-top:18px!important;height:280px!important;border:1px solid #e9ded6!important;border-radius:21px!important;background:#fffdfb!important;box-shadow:0 16px 35px rgba(86,62,47,.09)!important;overflow:hidden!important}
+#shareTakeover .tvMirrorTop{height:34px!important;padding:0 14px!important;border-bottom:1px solid #f0e6df!important;color:#a3948a!important;font-size:7px!important;letter-spacing:.1em!important}
+#shareTakeover .tvMirrorTop b{color:#7f6d63!important;font-weight:500!important}
+#shareTakeover #stDesk{gap:16px 6px!important;padding:20px 15px 0!important}
+#shareTakeover #stDesk .stIcon{opacity:.82!important;gap:6px!important}
+#shareTakeover #stDesk .stBox{width:44px!important;height:44px!important;border:1px solid #e8ddd5!important;border-radius:13px!important;background:#f7f1eb!important;color:#574b43!important;font-family:"Noto Serif CJK SC","Songti SC",serif!important;font-size:11px!important;box-shadow:0 2px 5px rgba(94,70,55,.04)!important}
+#shareTakeover #stDesk .stIcon b{font-family:"Noto Sans CJK SC","PingFang SC",sans-serif!important;font-size:7px!important;color:#a29489!important}
+#shareTakeover #stDesk .stIcon.on .stBox{border-color:#1f1b18!important;background:#1f1b18!important;color:#fffdfb!important;box-shadow:0 8px 18px rgba(40,30,24,.16)!important}
+#shareTakeover #stDesk .stIcon.on b{color:#6f5e54!important}
+#shareTakeover .stHand{left:67px!important;top:124px!important;width:34px!important;height:34px!important;border:1px solid rgba(181,101,90,.7)!important;border-radius:50%!important;background:rgba(255,255,255,.38)!important;box-shadow:0 0 0 7px rgba(181,101,90,.08)!important;backdrop-filter:blur(2px)!important}
+#shareTakeover .stHand:before,#shareTakeover .stHand:after{background:rgba(181,101,90,.55)!important}
+#shareTakeover .tvScan{background:linear-gradient(180deg,transparent,rgba(201,166,145,.18),transparent)!important}
+#shareTakeover .tvMirrorFoot{height:38px!important;background:#fcf8f4!important;border-top:1px solid #f0e6df!important;color:#a09187!important;font-size:7px!important}
+#shareTakeover .tvMirrorFoot b{color:#725e54!important;font-weight:500!important}
+#shareTakeover .tvWatch{margin-top:13px!important;padding:5px 14px!important;border:1px solid #eee3dc!important;border-radius:16px!important;background:#fffdfb!important;box-shadow:0 10px 24px rgba(86,62,47,.05)!important}
+#shareTakeover .tvWitem{padding:7px 0!important;border-bottom:1px solid #f3eae4!important;font-size:9.5px!important;color:#85766d!important}
+#shareTakeover .tvWitem:last-child{border-bottom:0!important}
+#shareTakeover .tvWitem span{color:#bbaea6!important}
+#shareTakeover .tvWitem em{color:#b4a69d!important}
+#shareTakeover .tvWitem.on{color:#2b2420!important}
+#shareTakeover .tvWitem.on em{color:#b5655a!important}
+#shareTakeover .tvEntry{margin-top:13px!important;padding:11px 13px!important;border:1px solid #eee3dc!important;border-radius:17px!important;background:#fffdfb!important;box-shadow:0 12px 30px rgba(86,62,47,.06)!important}
+#shareTakeover .tvLabel{font-family:"Noto Sans CJK SC","PingFang SC",sans-serif!important;font-size:7.5px!important;letter-spacing:.12em!important;color:#a29388!important;margin-bottom:8px!important}
+#shareTakeover .tvRow{gap:8px!important}
+#shareTakeover #stInput{height:42px!important;border:1px solid #eadfd7!important;border-radius:999px!important;background:#f7f1eb!important;color:#352b25!important;font-size:11px!important;padding:0 15px!important}
+#shareTakeover #stInput::placeholder{color:#b3a59b!important}
+#shareTakeover #stSend{height:42px!important;border:1px solid #1d1916!important;border-radius:999px!important;background:#1d1916!important;color:#fffdfb!important;font-size:10.5px!important;letter-spacing:.12em!important}
+#shareTakeover .tvExitRow{display:none!important}
+/* 同屏按钮降黑 */
+#shareTakeover #stSend{background:#b48272!important;border-color:#b48272!important;color:#fffdfb!important;box-shadow:0 10px 22px rgba(176,127,111,.22)!important}
+#shareTakeover #stSend:active{background:#9d6e5f!important;border-color:#9d6e5f!important}
+#shareTakeover #stDesk .stIcon.on .stBox{background:#8b6d60!important;border-color:#8b6d60!important;box-shadow:0 8px 18px rgba(100,75,62,.16)!important}
+/* 锁机页 · 简洁 INS */
+#lockScreen{background:linear-gradient(158deg,#fbf7f2 0%,#f5eee7 54%,#efe6de 100%)!important;color:#2a231e!important}
+#lockScreen .lkBg{display:none!important}
+#lockScreen .lkVei{display:none!important}
+#lockScreen:before{content:""!important;position:absolute!important;top:-95px!important;right:-115px!important;width:360px!important;height:360px!important;border-radius:50%!important;background:radial-gradient(circle,rgba(228,214,202,.75),rgba(228,214,202,0) 68%)!important;filter:blur(5px)!important;pointer-events:none!important;z-index:1!important}
+#lockScreen:after{content:""!important;position:absolute!important;left:-125px!important;bottom:-180px!important;width:380px!important;height:380px!important;border-radius:50%!important;background:radial-gradient(circle,rgba(239,229,219,.9),rgba(239,229,219,0) 70%)!important;filter:blur(8px)!important;pointer-events:none!important;z-index:1!important}
+#lockScreen .lkGrain{opacity:.05!important;mix-blend-mode:multiply!important}
+#lockScreen .lkStatus{color:#8f8176!important;font-size:9px!important;letter-spacing:.09em!important}
+#lockScreen .lkBat{border-color:#bbaa9e!important}
+#lockScreen .lkBat:before{background:#9b897e!important}
+#lockScreen .lkBat:after{background:#bbaa9e!important}
+#lockScreen .lkSys{color:#a29388!important;font-size:7.5px!important;letter-spacing:.14em!important}
+#lockScreen .lkLive{padding:5px 9px!important;border:1px solid #e7dad0!important;border-radius:999px!important;background:#fffdfb!important;color:#8d7569!important;font-size:7.5px!important;letter-spacing:.13em!important;box-shadow:0 2px 8px rgba(120,92,74,.04)!important}
+#lockScreen .lkLive i{background:#b5655a!important}
+#lockScreen .lkHead{margin-top:27px!important}
+#lockScreen .lkKicker{font-family:"Noto Sans CJK SC","PingFang SC",sans-serif!important;font-size:8px!important;letter-spacing:.2em!important;color:#a69285!important;margin-bottom:10px!important}
+#lockScreen .lkHead h1{font-size:38px!important;line-height:1.34!important;letter-spacing:.04em!important;color:#201a16!important;text-shadow:none!important}
+#lockScreen .lkSoft{color:#8b7c72!important;font-size:19px!important;letter-spacing:.08em!important}
+#lockScreen .lkTa{color:#b06456!important;font-size:32px!important;font-weight:600!important;text-shadow:none!important}
+#lockScreen .lkStop{color:#2a211c!important;font-size:41px!important;border-bottom:1px solid #c48a7d!important;text-shadow:none!important}
+#lockScreen .lkHair{background:linear-gradient(90deg,#d9cbc1,#eee4dc)!important;margin:18px 0 15px!important}
+#lockScreen .lkHair:after{border-top-color:#c48a7d!important;border-bottom-color:rgba(196,138,125,.25)!important}
+#lockScreen .lkSub{color:#8b7d73!important;font-size:11.5px!important;line-height:1.9!important;letter-spacing:.06em!important}
+#lockScreen .lkTimer{border-top:1px solid #e8ddd4!important;border-bottom:1px solid #e8ddd4!important;margin-top:18px!important;padding:9px 0!important}
+#lockScreen .lkTimer span{color:#a7978c!important;font-size:7.5px!important}
+#lockScreen .lkTimer b{color:#2a211b!important;font-size:21px!important;font-weight:400!important}
+#lockScreen .lkTimer em{color:#a7978c!important;font-size:9.5px!important}
+#lockScreen .lsBegMsg{color:#877970!important;border-left-color:#ded0c6!important;font-size:11px!important}
+#lockScreen .lsBegMsg.ta:nth-child(2){color:#877970!important}
+#lockScreen .lsBegMsg.ta:last-child{color:#3d3028!important;border-left-color:#c48a7d!important}
+#lockScreen .lsBegMsg.me{color:#a05d51!important;border-right-color:#d8b6ac!important}
+#lockScreen .lkEntry{padding:13px 13px 11px!important;border:1px solid #ede2d9!important;border-radius:18px!important;background:#fffdfb!important;box-shadow:0 14px 32px rgba(94,70,55,.07)!important}
+#lockScreen .lkHint{color:#a5968b!important;font-size:7px!important;letter-spacing:.1em!important;margin-bottom:8px!important}
+#lockScreen #lsBegInput{height:43px!important;border:1px solid #e9ddd4!important;border-radius:12px!important;background:#f8f3ee!important;color:#302721!important;font-size:11px!important;padding:0 13px!important;backdrop-filter:none!important}
+#lockScreen #lsBegInput::placeholder{color:#b2a399!important}
+#lockScreen #lsBegInput:focus{border-color:#c99a8c!important;background:#fffdfb!important;box-shadow:0 0 0 3px rgba(196,138,125,.1)!important}
+#lockScreen #lsBegSend{flex:0 0 68px!important;height:43px!important;border:1px solid #b48272!important;border-radius:12px!important;background:#b48272!important;color:#fffdfb!important;font-size:11px!important;letter-spacing:.12em!important;box-shadow:0 8px 16px rgba(176,127,111,.18)!important}
+#lockScreen .lkFoot{color:#a29489!important;font-size:9.5px!important;line-height:1.75!important;margin-top:9px!important}
+/* ===== 全白 INS · 锁机页 ===== */
+#lockScreen{background:linear-gradient(170deg,#ffffff 0%,#fcfcfb 55%,#f7f7f5 100%)!important;color:#1c1c1a!important}
+#lockScreen:before{background:radial-gradient(circle,rgba(240,240,237,.9),rgba(240,240,237,0) 68%)!important}
+#lockScreen:after{background:radial-gradient(circle,rgba(247,247,244,.95),rgba(247,247,244,0) 70%)!important}
+#lockScreen .lkStatus{color:#8a8a84!important}
+#lockScreen .lkBat{border-color:#c8c8c2!important}
+#lockScreen .lkBat:before{background:#8c8c86!important}
+#lockScreen .lkBat:after{background:#c8c8c2!important}
+#lockScreen .lkSys{color:#a0a09a!important}
+#lockScreen .lkLive{border-color:#e8e8e3!important;background:#ffffff!important;color:#787871!important;box-shadow:0 2px 10px rgba(40,40,35,.035)!important}
+#lockScreen .lkLive i{background:#b5655a!important}
+#lockScreen .lkKicker{color:#9b9b94!important}
+#lockScreen .lkHead h1{color:#171715!important}
+#lockScreen .lkSoft{color:#8c8c86!important}
+#lockScreen .lkTa{color:#a96155!important}
+#lockScreen .lkStop{color:#1b1b18!important;border-bottom-color:#cf9b8f!important}
+#lockScreen .lkHair{background:linear-gradient(90deg,#deded9,#f1f1ee)!important}
+#lockScreen .lkHair:after{border-top-color:#cf9b8f!important;border-bottom-color:rgba(207,155,143,.25)!important}
+#lockScreen .lkSub{color:#8a8a83!important}
+#lockScreen .lkTimer{border-top-color:#ecece8!important;border-bottom-color:#ecece8!important}
+#lockScreen .lkTimer span,#lockScreen .lkTimer em{color:#a3a39d!important}
+#lockScreen .lkTimer b{color:#1e1e1b!important}
+#lockScreen .lsBegMsg{color:#85857e!important;border-left-color:#e2e2dd!important}
+#lockScreen .lsBegMsg.ta:nth-child(2){color:#85857e!important}
+#lockScreen .lsBegMsg.ta:last-child{color:#393935!important;border-left-color:#cf9b8f!important}
+#lockScreen .lsBegMsg.me{color:#9f5e52!important;border-right-color:#e1c9c1!important}
+#lockScreen .lkEntry{background:#ffffff!important;border-color:#ecece8!important;box-shadow:0 14px 34px rgba(35,35,30,.055)!important}
+#lockScreen .lkHint{color:#a3a39c!important}
+#lockScreen #lsBegInput{background:#ffffff!important;border-color:#e8e8e4!important;color:#242420!important}
+#lockScreen #lsBegInput::placeholder{color:#b0b0a9!important}
+#lockScreen #lsBegInput:focus{border-color:#cf9b8f!important;box-shadow:0 0 0 3px rgba(207,155,143,.09)!important;background:#ffffff!important}
+#lockScreen #lsBegSend{background:#ffffff!important;border-color:#dcdcd7!important;color:#20201c!important;box-shadow:none!important}
+#lockScreen #lsBegSend:active{background:#f5f5f2!important}
+#lockScreen .lkFoot{color:#a0a099!important}
+/* ===== 全白 INS · 同屏页 ===== */
+#shareTakeover{background:#ffffff!important;color:#1c1c1a!important}
+#shareTakeover .tvBg{background:radial-gradient(75% 45% at 82% 0%,rgba(243,243,240,.9),rgba(255,255,255,0) 62%),linear-gradient(180deg,#ffffff 0%,#fcfcfb 58%,#f7f7f5 100%)!important}
+#shareTakeover .tvLines{opacity:.07!important;background-image:linear-gradient(rgba(90,90,80,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(90,90,80,.06) 1px,transparent 1px)!important}
+#shareTakeover .tvStatus{color:#8e8e87!important}
+#shareTakeover .tvLive{background:rgba(255,255,255,.78)!important;border-top-color:#ecece8!important;border-bottom-color:#e8e8e3!important;color:#8d8d85!important}
+#shareTakeover .tvLive i{background:#b5655a!important}
+#shareTakeover .tvLive b{color:#a55f53!important}
+#shareTakeover .tvTakeBack{background:#ffffff!important;border-color:#e2e2dc!important;color:#67675f!important;box-shadow:0 2px 8px rgba(30,30,25,.04)!important}
+#shareTakeover .tvKicker{color:#9d9d96!important}
+#shareTakeover .tvMain h1{color:#191916!important}
+#shareTakeover .tvSub{color:#85857e!important}
+#shareTakeover .tvMirror{background:#ffffff!important;border-color:#ecece8!important;box-shadow:0 16px 34px rgba(35,35,30,.06)!important}
+#shareTakeover .tvMirrorTop{border-bottom-color:#f0f0ed!important;color:#a2a29b!important}
+#shareTakeover .tvMirrorTop b{color:#71716a!important}
+#shareTakeover #stDesk .stBox{background:#f8f8f6!important;border-color:#e7e7e2!important;color:#50504a!important;box-shadow:none!important}
+#shareTakeover #stDesk .stIcon b{color:#a0a099!important}
+#shareTakeover #stDesk .stIcon.on .stBox{background:#ffffff!important;border-color:#2a2a25!important;color:#161613!important;box-shadow:0 8px 18px rgba(25,25,20,.055)!important}
+#shareTakeover #stDesk .stIcon.on b{color:#686860!important}
+#shareTakeover .stHand{background:rgba(255,255,255,.55)!important;border-color:rgba(181,101,90,.62)!important;box-shadow:0 0 0 7px rgba(181,101,90,.06)!important}
+#shareTakeover .tvScan{background:linear-gradient(180deg,transparent,rgba(200,200,192,.14),transparent)!important}
+#shareTakeover .tvMirrorFoot{background:#fdfdfc!important;border-top-color:#f0f0ed!important;color:#a2a29b!important}
+#shareTakeover .tvMirrorFoot b{color:#71716a!important}
+#shareTakeover .tvWatch{background:#ffffff!important;border-color:#ecece8!important;box-shadow:0 10px 24px rgba(35,35,30,.035)!important}
+#shareTakeover .tvWitem{border-bottom-color:#f3f3f0!important;color:#85857e!important}
+#shareTakeover .tvWitem span{color:#b4b4ad!important}
+#shareTakeover .tvWitem em{color:#b0b0a9!important}
+#shareTakeover .tvWitem.on{color:#292925!important}
+#shareTakeover .tvWitem.on em{color:#b5655a!important}
+#shareTakeover .tvEntry{background:#ffffff!important;border-color:#ecece8!important;box-shadow:0 12px 30px rgba(35,35,30,.04)!important}
+#shareTakeover .tvLabel{color:#a2a29b!important}
+#shareTakeover #stInput{background:#ffffff!important;border-color:#e8e8e4!important;color:#22221e!important}
+#shareTakeover #stInput::placeholder{color:#b0b0a9!important}
+#shareTakeover #stSend{background:#ffffff!important;border-color:#dcdcd7!important;color:#1f1f1b!important;box-shadow:none!important}
+#shareTakeover #stSend:active{background:#f5f5f2!important}
+#lockScreen #lsBegSend{border:1px solid #deded8!important;background:#f7f7f4!important;color:#20201c!important;box-shadow:none!important}
+#lockScreen #lsBegSend:active{background:#efefeb!important}
+#shareTakeover #stSend{border:1px solid #deded8!important;border-radius:999px!important;background:#f7f7f4!important;color:#1f1f1b!important;box-shadow:none!important}
+#shareTakeover #stSend:active{background:#efefeb!important}
+#lockScreen #lsBegSend{box-shadow:inset 0 0 0 1px #dcdcd7!important}
+#shareTakeover #stSend{box-shadow:inset 0 0 0 1px #dcdcd7!important}
+#lockScreen #lsBegSend#lsBegSend{border:1px solid #deded8!important;box-shadow:none!important;background:#f7f7f4!important;color:#20201c!important}
+#lockScreen #lsBegSend#lsBegSend:active{background:#efefeb!important}
+#shareTakeover #stSend#stSend{border:1px solid #deded8!important;border-radius:999px!important;box-shadow:none!important;background:#f7f7f4!important;color:#1f1f1b!important}
+#shareTakeover #stSend#stSend:active{background:#efefeb!important}
+/* 去掉锁机页右上角柔光 */
+#lockScreen:before,#lockScreen:after{display:none!important}
+/* 锁机警告 · 白色 INS 弹窗 */
+#lockScreen #lockWarn{background:rgba(250,250,248,.84)!important;backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important;padding:24px!important;align-items:center!important;justify-content:center!important}
+#lockScreen #lockWarn .lwBox{width:100%!important;max-width:340px!important;margin:0!important;padding:21px 19px 17px!important;border:1px solid #e8e8e3!important;border-radius:20px!important;background:#ffffff!important;box-shadow:0 24px 70px rgba(40,40,35,.13),0 2px 8px rgba(40,40,35,.035)!important;text-align:left!important;overflow:hidden!important}
+#lockScreen #lockWarn .lwGlyph{display:none!important}
+#lockScreen #lockWarn .lwTag{padding-bottom:11px!important;border-bottom:1px solid #f0f0ec!important;color:#8f8f88!important;font-size:7px!important;letter-spacing:.13em!important}
+#lockScreen #lockWarn .lwTag b{color:#a55f53!important;font-weight:500!important}
+#lockScreen #lockWarn .lwDot{background:#b5655a!important}
+#lockScreen #lockWarn .lwOverline{margin-top:16px!important;margin-bottom:7px!important;color:#acaca4!important;font-size:7px!important;letter-spacing:.12em!important}
+#lockScreen #lockWarn .lwTitle{margin:0!important;font-family:"Noto Serif CJK SC","Songti SC",serif!important;font-size:24px!important;font-weight:500!important;line-height:1.42!important;letter-spacing:.04em!important;color:#191916!important;text-align:left!important;text-shadow:none!important}
+#lockScreen #lockWarn .lwText{margin:12px 0 0!important;color:#77776f!important;font-size:11px!important;line-height:1.9!important;letter-spacing:.03em!important}
+#lockScreen #lockWarn .lwText b{color:#a55f53!important;font-size:12px!important}
+#lockScreen #lockWarn .lwLog{margin-top:13px!important;padding:8px 0!important;border-top:1px solid #f0f0ec!important;border-bottom:1px solid #f0f0ec!important;color:#aaa9a1!important;font-size:6.5px!important;letter-spacing:.1em!important}
+#lockScreen #lockWarn .lwNote{margin-top:10px!important;padding-left:9px!important;border-left:2px solid #cf9b8f!important;color:#7d7d74!important;font-size:10px!important;line-height:1.8!important}
+#lockScreen #lockWarn .lwBtns{gap:5px!important;margin-top:14px!important}
+#lockScreen #lockWarn #lwBack#lwBack{height:44px!important;border:1px solid #deded8!important;border-radius:12px!important;background:#f7f7f4!important;color:#1f1f1b!important;box-shadow:none!important;font-size:12px!important;letter-spacing:.14em!important}
+#lockScreen #lockWarn #lwBack#lwBack:active{background:#efefeb!important}
+#lockScreen #lockWarn #lwBeg#lwBeg{height:24px!important;border:0!important;background:transparent!important;color:#a3a39c!important;font-size:8px!important;letter-spacing:.1em!important;box-shadow:none!important}
+#lockScreen #lockWarn .lwFoot{margin-top:6px!important;color:#b2b2aa!important;font-size:6px!important;letter-spacing:.1em!important}
+#shareInvite #siAcceptBtn#siAcceptBtn{border:1px solid #deded8!important;background:#f7f7f4!important;color:#1f1f1b!important;box-shadow:none!important}
+#shareInvite #siAcceptBtn#siAcceptBtn:active{background:#efefeb!important}
+#shareInvite #siAcceptBtn#siAcceptBtn span{color:#1f1f1b!important}
+#shareInvite #siAcceptBtn#siAcceptBtn small{color:#8f8f88!important}
+#shareInvite .svModal{animation:none!important;opacity:1!important;transform:none!important}
+</style>
+</head>
+<body>
+<div id="pwaSplash"><div class="psStage">
+<div class="psBg"></div>
+<div class="psBrand"><div class="psBrandLine"><span>FIRST SNOW / 01</span><i></i><span>2026 / WINTER</span></div></div>
+<div class="psTitleWrap"><img class="psTitleImg" src="https://aka.doubaocdn.com/s/dzs9mCPUoi" alt="初雪"><span class="psSeal">里</span></div>
+<div class="psPinyin">CHU XUE LI</div>
+<div class="psCard"><img src="https://aka.doubaocdn.com/s/LDp8rUtQVG" alt=""></div>
+<div class="psShade"></div>
+<div class="psQuote"><img src="https://aka.doubaocdn.com/s/wAxSFJS0Xr" alt=""></div>
+<div class="psEnter">轻触进入</div><div class="psSign">CHUXUELI</div>
+<div class="psSnow"></div>
+</div></div><script>
 (function(){var sp=document.getElementById('pwaSplash');if(!sp)return;
 var standalone=false;try{standalone=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||(window.matchMedia&&window.matchMedia('(display-mode: fullscreen)').matches)||window.navigator.standalone===true;}catch(e){}
-try{if(!standalone&&sessionStorage.getItem('cx_splash_b_seen')){sp.remove();return;}sessionStorage.setItem('cx_splash_b_seen','1');}catch(e){}
-var box=sp.querySelector('.ps3Snow');if(box){for(var i=0;i<78;i++){var f=document.createElement('span');f.className='ps3Flake';var z=Math.random()*4.2+.8;f.style.width=z+'px';f.style.height=z+'px';f.style.left=(Math.random()*106-3)+'%';f.style.setProperty('--drift',(Math.random()*46-23).toFixed(1)+'px');f.style.opacity=(.28+Math.random()*.58).toFixed(2);f.style.animationDuration=(9+Math.random()*13).toFixed(1)+'s';f.style.animationDelay=(-Math.random()*22).toFixed(1)+'s';f.style.setProperty('--drift',((Math.random()*2-1)*13).toFixed(1)+'vw');if(z<1.8)f.style.filter='blur(.3px)';box.appendChild(f);}}
-setTimeout(function(){sp.classList.add('hide');setTimeout(function(){if(sp&&sp.parentNode)sp.remove();},650);},standalone?1350:1650);})();
+try{if(!standalone&&sessionStorage.getItem('cx_splash_poster_seen')){sp.remove();return;}sessionStorage.setItem('cx_splash_poster_seen','1');}catch(e){}
+var box=sp.querySelector('.psSnow');if(box){for(var i=0;i<52;i++){var f=document.createElement('span');f.className='psFlake';var z=Math.random()*4.2+.8;f.style.width=z+'px';f.style.height=z+'px';f.style.left=(Math.random()*106-3)+'%';f.style.opacity=(.28+Math.random()*.6).toFixed(2);f.style.animationDuration=(7+Math.random()*9).toFixed(1)+'s';f.style.animationDelay=(-Math.random()*16).toFixed(1)+'s';f.style.setProperty('--drift',((Math.random()*2-1)*13).toFixed(1)+'vw');if(z<1.8)f.style.filter='blur(.3px)';box.appendChild(f);}}
+function dismiss(){if(!sp||!sp.parentNode)return;sp.classList.add('hide');setTimeout(function(){if(sp&&sp.parentNode)sp.remove();},650);}
+sp.addEventListener('click',dismiss);
+setTimeout(dismiss,standalone?4000:4200);})();
 </script><div id="app">
 <div id="shareViewOverlay">
   <div class="svTop" title="按住可拖动"><span class="svRec"><b></b>REC <span id="svTime">00:00</span></span><button class="svStop" id="svStop" title="停止共享">×</button></div>
@@ -1967,16 +2449,23 @@ setTimeout(function(){sp.classList.add('hide');setTimeout(function(){if(sp&&sp.p
       <button class="cfHang" id="cfHang">挂断</button>
     </div>
 
-    <div id="shareInvite"><div class="siSheet">
-      <img class="siAv" id="siAvatar" alt="">
-      <div class="siName" id="siName">TA</div>
-      <div class="siTip" id="siTip">邀请你 <b>交出手机</b></div>
-      <div class="siCall" id="siCall">同屏后，他能翻你的聊天、相册、日记</div>
-      <div class="siBtns">
-        <button class="siBtn siReject" id="siRejectBtn"><span class="circle">✕</span><span class="lb">不给</span></button>
-        <button class="siBtn siAccept" id="siAcceptBtn"><span class="circle">✓</span><span class="lb">给他翻</span></button>
-      </div>
+    <div id="shareInvite"><div class="svModal">
+      <div class="svTop"><button id="siBackBtn">← 返回</button><i></i><span>强制同屏请求 / FORCED MIRROR</span><b>立即响应</b></div>
+      <div class="svKicker">TA 要立刻查手机</div>
+      <h1 id="siHead">把手机交出来。</h1>
+      <p class="svSub" id="siSub">不是商量。<br>他现在就要看。</p>
+      <div class="svBox"><div>警告 / 这不是邀请</div><p>拒绝，你试试。<br>紧急删除，你想知道后果吗？</p></div>
+      <button class="svAccept" id="siAcceptBtn"><span>乖乖接受</span><small class="lb">把手机给他</small></button>
+      <button class="svDelete" id="siDeleteBtn"><span>紧急删除聊天记录</span><small>你试试。</small></button>
+      <button class="svReject" id="siRejectBtn"><span>拒绝他</span><small>你说了不。</small></button>
+      <p class="svMicro">不管你怎么选，他都会记得。</p>
     </div>
+    <div class="siBackWarn" id="siBackWarn"><div class="siBackCard">
+      <div class="sbTag"><span>RETURN / 已拦截</span><b>23:47</b></div>
+      <h2>返回不了。</h2>
+      <p>屏幕已经不在你手里。<br>他没有给你退路。</p>
+      <button id="siBackKnow">知道了</button>
+    </div></div>
     </div>
 
     <div id="shareCheck">
@@ -1998,44 +2487,99 @@ setTimeout(function(){sp.classList.add('hide');setTimeout(function(){if(sp&&sp.p
     </div>
 
     <div id="shareTakeover">
-      <div class="stStatus"><span class="stDot"></span><b>他接管了你的手机</b><i id="stClock">23:47</i></div>
-      <div class="stSub">你碰不了。手机现在只听他的。</div>
-      <div class="stDesk" id="stDesk">
-        <div class="stIcon" data-app="chat"><span class="stBox">聊</span><b>聊天</b></div>
-        <div class="stIcon" data-app="photo"><span class="stBox">照</span><b>相册</b></div>
-        <div class="stIcon" data-app="diary"><span class="stBox">记</span><b>日记</b></div>
-        <div class="stIcon" data-app="mail"><span class="stBox">信</span><b>信箱</b></div>
-        <div class="stIcon" data-app="cards"><span class="stBox">卡</span><b>字卡</b></div>
-        <div class="stIcon" data-app="shop"><span class="stBox">店</span><b>商店</b></div>
-        <div class="stIcon" data-app="settings"><span class="stBox">设</span><b>设置</b></div>
-        <div class="stIcon" data-app="screen"><span class="stBox">屏</span><b>同屏</b></div>
-        <div class="stHand" id="stHand"><i></i></div>
+      <div class="tvBg"></div><div class="tvLines"></div>
+      <div class="tvStatus"><span id="stClock">23:49</span><span>5G　▰</span></div>
+      <div class="tvLive"><i></i><span>LIVE / 同屏中</span><b>00:18</b><span class="tvClock">TAKE OVER</span><button id="stTakeBack" class="tvTakeBack">拿回手机</button></div>
+      <div class="tvMain">
+        <div class="tvKicker">他接管了你的屏幕</div>
+        <h1>他正在看。</h1>
+        <p class="tvSub">你看得见他的每一根手指。<br>但你可以自己把手机拿回来。</p>
+        <div class="tvMirror">
+          <div class="tvMirrorTop"><span>23:49</span><b>同屏信号 / 稳定</b><span>09:12</span></div>
+          <div class="stDesk" id="stDesk">
+            <div class="stIcon on" data-app="chat"><span class="stBox">聊</span><b>聊天</b></div>
+            <div class="stIcon" data-app="photo"><span class="stBox">照</span><b>相册</b></div>
+            <div class="stIcon" data-app="diary"><span class="stBox">记</span><b>日记</b></div>
+            <div class="stIcon" data-app="mail"><span class="stBox">信</span><b>信箱</b></div>
+            <div class="stIcon" data-app="cards"><span class="stBox">卡</span><b>字卡</b></div>
+            <div class="stIcon" data-app="shop"><span class="stBox">店</span><b>商店</b></div>
+            <div class="stIcon" data-app="settings"><span class="stBox">设</span><b>设置</b></div>
+            <div class="stIcon" data-app="screen"><span class="stBox">雪</span><b>初雪里</b></div>
+          </div>
+          <div class="stHand" id="stHand"></div>
+          <div class="tvScan"></div>
+          <div class="tvMirrorFoot"><span>正在查看 / <b id="stPrevTitle">聊天记录</b></span><b>07:42</b></div>
+          <div id="stPreview"><div id="stPrevBody"></div></div>
+        </div>
+        <div class="tvWatch">
+          <div class="tvWitem"><span>01</span><b>他停在你昨晚删掉的那一句。</b><em>00:04</em></div>
+          <div class="tvWitem"><span>02</span><b>他往上翻了两页，没有出声。</b><em>00:11</em></div>
+          <div class="tvWitem on"><span>03</span><b>屏幕现在只听他的。</b><em>LIVE</em></div>
+        </div>
+        <div class="stChat" id="stChat"></div>
+        <div class="tvSpacer"></div>
+        <div class="tvEntry">
+          <div class="tvLabel">你可以说话，也可以自己拿回手机。</div>
+          <div class="tvRow"><input id="stInput" maxlength="80" placeholder="说一句软话，求他把手拿开…"><button id="stSend">求他</button></div>
+          <div class="tvExitRow"><button id="stExit">拿回手机</button></div>
+        </div>
       </div>
-      <div class="stPreview" id="stPreview">
-        <div class="stPrevTitle" id="stPrevTitle">他点开了聊天记录</div>
-        <div class="stPrevBody" id="stPrevBody"></div>
-      </div>
-      <div class="stChat" id="stChat"></div>
-      <div class="stInputBar"><input id="stInput" maxlength="80" placeholder="别查了…求他还给你"><button id="stSend">求他</button><button id="stExit">×</button></div>
     </div>
 
     <div id="lockScreen">
-      <div class="lsGlow"></div>
-      <div class="lsTime" id="lsTime">23:47</div>
-      <div class="lsDate" id="lsDate">3月15日 星期六</div>
-      <div class="lsLock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
-      <div class="lsBigTitle">你的屏幕<br>已被 <span class="taName" id="lsTaName">TA</span> 锁定</div>
-      <div class="lsWatch">别乱动。<br>他正在看着你，每一秒都知道你在做什么。</div>
-      <div class="lsElapsed">已经被对方锁了 <b id="lsElapsed">00:00</b></div>
-      <div class="lsBegLog" id="lsBegLog"></div>
-      <div class="lsBegRow"><input class="lsBegInput" id="lsBegInput" type="text" maxlength="80" placeholder="说一句软话，求他先消气…"><button class="lsBegSend" id="lsBegSend">哄他</button></div>
-      <div id="lockWarn"><div class="lwBox">
-        <div class="lwTitle" id="lwTitle">这句话，他没接。</div>
-        <div class="lwText" id="lwText">手机还锁着。
-再说一句，软一点。</div>
-        <div class="lwCount" id="lwCount">第 1 次 · 还没哄开</div>
-        <button class="lwBtn lwBtnOk" id="lwBack">再哄一句</button>
-      </div></div>
+      <div class="lkBg"></div><div class="lkVei"></div><div class="lkGrain"></div>
+      <div class="lkStatus"><span id="lsTime">23:47</span><span class="lkSrc"><span>5G</span><span class="lkBat"></span></span></div>
+      <div class="lkMain">
+        <div class="lkSys"><span class="lkLive"><i></i>REMOTE LOCK</span><span>SESSION / 01</span></div>
+        <div class="lkHead">
+          <div class="lkKicker">他正在看着</div>
+          <h1>你的屏幕<br><span class="lkSoft">已被</span> <span class="lkTa" id="lsTaName">TA</span> <span class="lkSoft">锁定</span><br><span class="lkStop">别乱动。</span></h1>
+          <div class="lkHair"></div>
+          <p class="lkSub">他正在看着你。<br>现在，每一秒都算数。</p>
+        </div>
+        <div class="lkTimer"><span>LOCKED</span><b id="lsElapsed">00:00</b><em>已锁定</em></div>
+        <div class="lkLog" id="lsBegLog"></div>
+        <div class="lkSpacer"></div>
+        <div class="lkEntry">
+          <div class="lkHint"><span>输入一句软话</span><span>23:47:09 / 他在等你</span></div>
+          <div class="lkRow"><input id="lsBegInput" type="text" maxlength="80" placeholder="说一句软话，求他先消气…"><button id="lsBegSend">哄他</button></div>
+          <div class="lkFoot">说错一句，警告会加深。<br>屏幕什么时候亮，不由你决定。</div>
+        </div>
+      </div>
+      <div id="lockWarn">
+        <div class="lwBox">
+          <div class="lwGlyph">警告</div>
+          <div class="lwTag"><span class="lwDot"></span><span>WARNING 01 / 输入未被接受</span><b>LOCKED</b></div>
+          <div class="lwOverline">RESPONSE REJECTED / TRY 01 OF 03</div>
+          <div class="lwTitle" id="lwTitle">这句话没有让他满意。</div>
+          <div class="lwText" id="lwText">TA 记录了你的这次回答。<br>手机仍然锁定。你还有 <b>2</b> 次机会。</div>
+          <div class="lwLog"><span>23:48:07</span><span>SCREEN / STILL LOCKED</span></div>
+          <div class="lwNote">再错一次，锁机时间会延长。<br>他不喜欢听你敷衍。</div>
+          <div class="lwBtns"><button id="lwBack">重新说一句</button><button id="lwBeg">沉默</button></div>
+          <div class="lwFoot">WARNING LOGGED / DEVICE OWNER: TA</div>
+          <div id="lwCount" style="display:none"></div>
+        </div>
+      </div>
+      <div id="lsDate" style="display:none"></div>
+    </div>
+
+    <div id="notgood">
+      <div class="ngStatus"><span>23:48</span><span>5G　▰</span></div>
+      <div class="ngBg"></div><div class="ngVeil"></div><div class="ngFrame"></div>
+      <div class="ngModal">
+        <div class="ngGlyph">惩罚</div>
+        <div class="ngTop"><span>PENALTY / 立即执行</span><b>23:48:11</b></div>
+        <div class="ngHead">
+          <div class="ngKicker" id="ngKicker">你选择了删除</div>
+          <h1>你不乖。</h1>
+          <p class="ngBody" id="ngBody">你删了聊天记录。<br>但他已经看见了。</p>
+          <div class="ngLog" id="ngLog">DELETE DETECTED<br>聊天记录删除动作已记录</div>
+          <p class="ngPunish">屏幕即刻锁定。</p>
+          <p class="ngNote">你还有 0 次机会。</p>
+        </div>
+        <button class="ngBtn" id="notgoodBtn">接受惩罚</button>
+        <div class="ngFoot">NO APPEAL / DEVICE OWNER: TA</div>
+      </div>
     </div>
 
   <!-- ========== 字卡页 ========== -->
@@ -6571,6 +7115,7 @@ function lsTaLine(){
 }
 function startLockScreen(){
   if(lockActive)return;
+  var ng=$('notgood');if(ng)ng.classList.remove('show');
   lockActive=true;wrongCount=0;lockBegLast=0;lockBegCount=0;
   var ls=$('lockScreen');if(!ls)return;
   var ln=$('lsTaName');if(ln)ln.textContent=profile.taName||'TA';
@@ -6609,7 +7154,7 @@ function endLockScreen(){
 function lockWrong(){
   wrongCount++;
   var lw=$('lockWarn');if(!lw)return;
-  var titles=['这句话，他没接。','还不够软。','他听见了，但没动。','他还在等你。'];
+  var titles=['这句话没有让他满意。','还不够软。','他听见了，但没动。','他还在等你。'];
   var texts=['手机还锁着。\n再说一句，软一点。','他没有松手。\n换个说法，再慢一点。','屏幕没有亮。\n他还在听。','别急。\n慢慢说给他听。'];
   var t=$('lwTitle');if(t)t.textContent=titles[(wrongCount-1)%titles.length];
   var x=$('lwText');if(x)x.textContent=texts[(wrongCount-1)%texts.length];
@@ -6698,15 +7243,18 @@ function startShareInvite(kind){
   var av=$('siAvatar');if(av)av.src=profile.taAvatar;
   var nm=$('siName');if(nm)nm.textContent=profile.taName||'TA';
   var tip=$('siTip'),call=$('siCall'),lb=$('siAcceptBtn')?$('siAcceptBtn').querySelector('.lb'):null;
+  var hd=$('siHead'),sub=$('siSub');
   if(pendingShareKind==='view'){
-    if(tip)tip.innerHTML='邀请你 <b>共享屏幕</b>';
-    if(call)call.textContent='共享后，他能看见你屏幕上的内容';
+    if(hd)hd.textContent='屏幕借我看一下。';
+    if(sub)sub.innerHTML='不是商量。<br>他现在就要看。';
     if(lb)lb.textContent='给他看';
   }else{
-    if(tip)tip.innerHTML='邀请你 <b>交出手机</b>';
-    if(call)call.textContent='同屏后，他能翻你的聊天、相册、日记';
-    if(lb)lb.textContent='给他翻';
+    if(hd)hd.textContent='把手机交出来。';
+    if(sub)sub.innerHTML='不是商量。<br>他现在就要看。';
+    if(lb)lb.textContent='把手机给他';
   }
+  var del=$('siDeleteBtn');if(del)del.style.display=pendingShareKind==='view'?'none':'block';
+  var bw=$('siBackWarn');if(bw)bw.classList.remove('show');
   si.classList.add('show');
 }
 function svTimeText(ms){
@@ -6832,6 +7380,7 @@ function stopShareCheck(){
 }
 function acceptShare(){
   var si=$('shareInvite');if(si)si.classList.remove('show');
+  var bw=$('siBackWarn');if(bw)bw.classList.remove('show');
   var view=pendingShareKind==='view';
   shareActive=true;
   if(view){
@@ -6847,13 +7396,41 @@ function acceptShare(){
   if(shareReactTimer){clearInterval(shareReactTimer);shareReactTimer=null;}
   startShareTakeover();
 }
+function showNotGood(reason){
+  var g=$('notgood');if(!g)return;
+  var k=$('ngKicker'),b=$('ngBody'),l=$('ngLog');
+  if(reason==='reject'){
+    if(k)k.textContent='你说了不';
+    if(b)b.innerHTML='你拒绝了他。<br>但他已经听见了。';
+    if(l)l.innerHTML='REFUSAL DETECTED<br>拒绝动作已记录';
+  }else{
+    if(k)k.textContent='你选择了删除';
+    if(b)b.innerHTML='你删了聊天记录。<br>但他已经看见了。';
+    if(l)l.innerHTML='DELETE DETECTED<br>聊天记录删除动作已记录';
+  }
+  g.classList.add('show');
+}
 function rejectShare(){
   var si=$('shareInvite');if(si)si.classList.remove('show');
+  var bw=$('siBackWarn');if(bw)bw.classList.remove('show');
   var wasView=pendingShareKind==='view';
   pushMsg({type:'sys',text:wasView?'你拒绝了共享屏幕':'你拒绝把手机给他'});
   pendingShareKind='takeover';
-  var p=Math.max(0,Math.min(100,parseFloat(screenSet.shareRejectLockP)||0));
-  if(Math.random()*100<p){setTimeout(function(){startLockScreen();},500);}
+  shareActive=false;shareViewActive=false;
+  setTimeout(function(){showNotGood('reject');},250);
+}
+function deleteShareAndLock(){
+  var si=$('shareInvite');if(si)si.classList.remove('show');
+  var bw=$('siBackWarn');if(bw)bw.classList.remove('show');
+  var name=profile.taName||'TA';
+  pushMsg({type:'sys',text:'你紧急删除了聊天记录，'+name+' 已经看见了'});
+  pendingShareKind='takeover';
+  shareActive=false;shareViewActive=false;
+  if(shareReactTimer){clearInterval(shareReactTimer);shareReactTimer=null;}
+  setTimeout(function(){showNotGood('delete');},250);
+}
+function showShareBackWarn(){
+  var bw=$('siBackWarn');if(bw)bw.classList.add('show');
 }
 function stopShare(){
   var wasView=shareViewActive;
@@ -8013,12 +8590,17 @@ var __domReady=function(){
     if($('lwBack'))$('lwBack').onclick=function(){var lw=$('lockWarn');if(lw)lw.classList.remove('show');var inp=$('lsBegInput');if(inp)inp.focus();};
     if($('lwBeg'))$('lwBeg').onclick=function(){var lw=$('lockWarn');if(lw)lw.classList.remove('show');begUnlock();};
     if($('siAcceptBtn'))$('siAcceptBtn').onclick=acceptShare;
+    if($('siDeleteBtn'))$('siDeleteBtn').onclick=deleteShareAndLock;
+    if($('siBackBtn'))$('siBackBtn').onclick=showShareBackWarn;
+    if($('siBackKnow'))$('siBackKnow').onclick=function(){var bw=$('siBackWarn');if(bw)bw.classList.remove('show');};
+    if($('notgoodBtn'))$('notgoodBtn').onclick=function(){var g=$('notgood');if(g)g.classList.remove('show');startLockScreen();};
     if($('svStop'))$('svStop').onclick=stopShare;
     if($('siRejectBtn'))$('siRejectBtn').onclick=rejectShare;
     if($('scBack'))$('scBack').onclick=stopShare;
     if($('stSend'))$('stSend').onclick=stBeg;
     if($('stInput'))$('stInput').addEventListener('keydown',function(e){if(e.key==='Enter')stBeg();});
     if($('stExit'))$('stExit').onclick=stopShare;
+    if($('stTakeBack'))$('stTakeBack').onclick=stopShare;
     if($('shareStopBtn'))$('shareStopBtn').onclick=stopShare;
   }catch(e){console.error('bind',e);}
   try{
