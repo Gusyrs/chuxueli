@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <title>初雪里</title>
 <meta name="theme-color" content="#fbfdfe">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1595,7 +1595,7 @@ button:not(.ok):not(.doneBtn):not(#sendBtn):not(#plusBtn),.back,.zbtn,.cpToolBtn
 #shareTakeover .stPrevBody{font-size:10.5px!important;line-height:1.65!important}
 #shareTakeover .stPrevBody .stLine{padding:2px 0!important}
 #shareTakeover .stChat{flex:1!important;min-height:0!important;max-height:none!important;margin-top:9px!important;padding:12px 11px!important;background:rgba(255,255,255,.48)!important;border:1px solid rgba(255,255,255,.78)!important;border-radius:16px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.7)!important}
-#shareTakeover .stMsg{font-size:12px!important;line-height:1.65!important;padding:7px 11px!important;border-radius:12px!important}
+#shareTakeover .stMsg{font-size:11px!important;line-height:1.55!important;padding:5px 10px!important;border-radius:11px!important}
 
 
 /* 锁机：锁图标、屏幕锁定、观看提示 */
@@ -1922,7 +1922,7 @@ button:not(.ok):not(.doneBtn):not(#sendBtn):not(#plusBtn),.back,.zbtn,.cpToolBtn
 #shareTakeover .tvWitem em{font-family:"SFMono-Regular","Roboto Mono","Courier New",monospace;font-style:normal;font-size:7px;letter-spacing:.06em;color:rgba(185,204,208,.28)}
 #shareTakeover .tvWitem.on{color:rgba(233,240,240,.78)}
 #shareTakeover .tvWitem.on em{color:#cf8177}
-#shareTakeover .stChat{display:none!important;margin-top:9px;max-height:82px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;flex:0 0 auto}
+#shareTakeover .stChat{display:flex!important;flex:0 0 auto!important;min-height:96px!important;max-height:112px!important;margin-top:9px;overflow-y:auto;flex-direction:column;gap:4px;padding:6px 10px!important}
 #shareTakeover .stMsg{font-size:10.5px;line-height:1.6;color:rgba(215,230,232,.58);padding:2px 0 2px 9px;border-left:1px solid rgba(179,66,58,.4)}
 #shareTakeover .stMsg.me{align-self:flex-end;border-left:0;border-right:1px solid rgba(199,217,221,.25);text-align:right;color:rgba(230,238,239,.78)}
 #shareTakeover .tvSpacer{flex:1;min-height:6px}
@@ -2190,6 +2190,59 @@ button:not(.ok):not(.doneBtn):not(#sendBtn):not(#plusBtn),.back,.zbtn,.cpToolBtn
 #shareInvite #siAcceptBtn#siAcceptBtn small{color:#8f8f88!important}
 #shareInvite .svModal{animation:none!important;opacity:1!important;transform:none!important}
 </style>
+<style id="chuxueli-fixes-1204">
+#lockScreen .lsBegMsg.ta,
+#lockScreen .lsBegMsg.ta:nth-child(2),
+#lockScreen .lsBegMsg.ta:last-child{color:#4b423c!important;border-left-color:rgba(143,111,96,.48)!important}
+#lockScreen .lsBegMsg.me{color:#4b423c!important;border-right-color:rgba(143,111,96,.48)!important}
+/* 键盘弹出时锁机页内部可滚动，输入框留在可视区 */
+#lockScreen .lkMain{overflow-y:auto!important;overscroll-behavior:contain!important;scrollbar-width:none!important;padding-bottom:calc(6px + env(safe-area-inset-bottom))!important}
+#lockScreen .lkMain::-webkit-scrollbar{display:none!important}
+#lockScreen.kb-open .lkMain{scroll-behavior:auto}
+/* 同屏页整体抬高输入区，避免贴底看不见 */
+#shareTakeover .tvLive{top:28px!important;height:32px!important}
+#shareTakeover .tvMain{top:82px!important}
+#lockScreen .lkMain{top:40px!important;bottom:calc(20px + env(safe-area-inset-bottom))!important}
+#shareTakeover .tvMain{bottom:calc(95px + env(safe-area-inset-bottom))!important;overflow:hidden!important;padding-bottom:0!important}
+#shareTakeover .tvFlow{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain!important;scrollbar-width:none!important;display:flex!important;flex-direction:column!important;padding-bottom:0!important}
+#shareTakeover .tvFlow::-webkit-scrollbar{display:none!important}
+#shareTakeover .tvMain::-webkit-scrollbar{display:none!important}
+#shareTakeover .tvEntry{position:absolute!important;left:22px!important;right:22px!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;margin:0!important;z-index:30!important}
+#lockScreen.kb-lift .lkMain{bottom:min(calc(20px + 46vh),calc(100% - 150px))!important}
+#shareTakeover.kb-lift .tvEntry{bottom:min(calc(10px + 46vh),calc(100% - 100px))!important}
+#shareTakeover.kb-lift .tvMain{bottom:min(calc(95px + 46vh),calc(100% - 40px))!important}
+@media (pointer:coarse){
+  #shareTakeover.kb-open .tvMirror{display:none!important}
+  #shareTakeover.kb-open .tvMain{top:76px!important}
+  #shareTakeover.kb-open .tvFlow{min-height:84px!important}
+  #shareTakeover.kb-open .tvWatch{display:none!important}
+}
+@media (max-height:820px){
+  #shareTakeover .tvMirror{height:236px!important}
+  #shareTakeover .tvWatch{margin-top:8px!important;padding:2px 12px!important}
+  #shareTakeover .tvWitem{padding:5px 0!important;font-size:9px!important}
+  #shareTakeover .tvSub{font-size:10.5px!important;line-height:1.7!important}
+  #shareTakeover .stChat{max-height:120px!important}
+}
+/* 仿微信视频邀请：居中卡片 / 左红拒绝 / 右绿接听 */
+#shareVideoInvite{position:absolute!important;inset:0!important;z-index:1100!important;display:none!important;align-items:center!important;justify-content:center!important;padding:22px!important;background:rgba(10,10,11,.42)!important;backdrop-filter:blur(5px)!important;-webkit-backdrop-filter:blur(5px)!important}
+#shareVideoInvite.show{display:flex!important}
+#shareVideoInvite .sviCard{position:relative!important;width:78%!important;max-width:286px!important;min-height:362px!important;background:linear-gradient(180deg,#ffffff 0%,#fbfbfa 100%)!important;border-radius:26px!important;box-shadow:0 22px 60px rgba(0,0,0,.28)!important;display:flex!important;flex-direction:column!important;align-items:center!important;padding:24px 18px 18px!important;overflow:hidden!important}
+#shareVideoInvite .sviOrb{position:absolute!important;top:-80px!important;right:-70px!important;width:220px!important;height:220px!important;border-radius:50%!important;background:radial-gradient(circle,rgba(230,238,234,.9),rgba(230,238,234,0) 68%)!important;pointer-events:none!important}
+#shareVideoInvite .sviTag{position:relative!important;z-index:2!important;font-family:"SFMono-Regular","Roboto Mono","Courier New",monospace!important;font-size:8px!important;letter-spacing:.2em!important;color:#9a9a92!important;margin-bottom:18px!important}
+#shareVideoInvite #sviAvatar{position:relative!important;z-index:2!important;width:84px!important;height:84px!important;border-radius:50%!important;object-fit:cover!important;background:#eee!important;box-shadow:0 10px 26px rgba(40,35,30,.14)!important;border:3px solid #fff!important}
+#shareVideoInvite .sviName{position:relative!important;z-index:2!important;margin-top:14px!important;font-size:18px!important;font-weight:600!important;letter-spacing:.04em!important;color:#1d1c19!important}
+#shareVideoInvite .sviState{position:relative!important;z-index:2!important;margin-top:6px!important;font-size:12px!important;letter-spacing:.06em!important;color:#7f7f77!important}
+#shareVideoInvite .sviSub{position:relative!important;z-index:2!important;margin-top:4px!important;font-size:9px!important;letter-spacing:.04em!important;color:#b0b0a8!important}
+#shareVideoInvite .sviBtns{position:relative!important;z-index:2!important;display:flex!important;flex-direction:row!important;justify-content:center!important;align-items:flex-start!important;gap:48px!important;margin-top:auto!important;padding-top:22px!important;width:100%!important}
+#shareVideoInvite .sviAct{display:flex!important;flex-direction:column!important;align-items:center!important;gap:8px!important}
+#shareVideoInvite .sviBtn{width:58px!important;height:58px!important;border-radius:50%!important;border:0!important;color:#fff!important;font-size:22px!important;line-height:1!important;display:flex!important;align-items:center!important;justify-content:center!important;cursor:pointer!important;box-shadow:0 8px 18px rgba(0,0,0,.16)!important}
+#shareVideoInvite .sviBtn.hang{background:#fa5151!important}
+#shareVideoInvite .sviBtn.accept{background:#07c160!important}
+#shareVideoInvite .sviBtn:active{transform:scale(.94)!important}
+#shareVideoInvite .sviAct span{font-size:10px!important;letter-spacing:.06em!important;color:#8e8e86!important}
+#shareVideoInvite .sviFoot{position:relative!important;z-index:2!important;margin-top:16px!important;font-size:8px!important;letter-spacing:.04em!important;color:#b5b5ad!important}
+</style>
 </head>
 <body>
 <div id="pwaSplash"><div class="psStage">
@@ -2449,16 +2502,32 @@ setTimeout(dismiss,standalone?4000:4200);})();
       <button class="cfHang" id="cfHang">挂断</button>
     </div>
 
+    <div id="shareVideoInvite">
+      <div class="sviCard">
+        <div class="sviOrb"></div>
+        <div class="sviTag">VIDEO CALL / 视频邀请</div>
+        <img id="sviAvatar" alt="">
+        <div class="sviName" id="sviName"></div>
+        <div class="sviState">邀请你共享屏幕</div>
+        <div class="sviSub">接听后，他只能看见你的屏幕</div>
+        <div class="sviBtns">
+          <div class="sviAct"><button class="sviBtn hang" id="sviReject" aria-label="拒绝">✕</button><span>拒绝</span></div>
+          <div class="sviAct"><button class="sviBtn accept" id="sviAccept" aria-label="接听">✓</button><span>接听</span></div>
+        </div>
+        <div class="sviFoot">共享屏幕 · 不会打开摄像头</div>
+      </div>
+    </div>
+
     <div id="shareInvite"><div class="svModal">
-      <div class="svTop"><button id="siBackBtn">← 返回</button><i></i><span>强制同屏请求 / FORCED MIRROR</span><b>立即响应</b></div>
-      <div class="svKicker">TA 要立刻查手机</div>
+      <div class="svTop"><button id="siBackBtn">← 返回</button><i></i><span id="siTypeText">强制同屏请求 / FORCED MIRROR</span><b>立即响应</b></div>
+      <div class="svKicker" id="siKicker">TA 要立刻查手机</div>
       <h1 id="siHead">把手机交出来。</h1>
       <p class="svSub" id="siSub">不是商量。<br>他现在就要看。</p>
-      <div class="svBox"><div>警告 / 这不是邀请</div><p>拒绝，你试试。<br>紧急删除，你想知道后果吗？</p></div>
-      <button class="svAccept" id="siAcceptBtn"><span>乖乖接受</span><small class="lb">把手机给他</small></button>
+      <div class="svBox"><div id="siBoxLabel">警告 / 这不是邀请</div><p id="siBoxText">拒绝，你试试。<br>紧急删除，你想知道后果吗？</p></div>
+      <button class="svAccept" id="siAcceptBtn"><span id="siAcceptMain">乖乖接受</span><small class="lb">把手机给他</small></button>
       <button class="svDelete" id="siDeleteBtn"><span>紧急删除聊天记录</span><small>你试试。</small></button>
-      <button class="svReject" id="siRejectBtn"><span>拒绝他</span><small>你说了不。</small></button>
-      <p class="svMicro">不管你怎么选，他都会记得。</p>
+      <button class="svReject" id="siRejectBtn"><span id="siRejectMain">拒绝他</span><small id="siRejectSub">你说了不。</small></button>
+      <p class="svMicro" id="siMicro">不管你怎么选，他都会记得。</p>
     </div>
     <div class="siBackWarn" id="siBackWarn"><div class="siBackCard">
       <div class="sbTag"><span>RETURN / 已拦截</span><b>23:47</b></div>
@@ -2511,18 +2580,20 @@ setTimeout(dismiss,standalone?4000:4200);})();
           <div class="tvMirrorFoot"><span>正在查看 / <b id="stPrevTitle">聊天记录</b></span><b>07:42</b></div>
           <div id="stPreview"><div id="stPrevBody"></div></div>
         </div>
-        <div class="tvWatch">
-          <div class="tvWitem"><span>01</span><b>他停在你昨晚删掉的那一句。</b><em>00:04</em></div>
-          <div class="tvWitem"><span>02</span><b>他往上翻了两页，没有出声。</b><em>00:11</em></div>
-          <div class="tvWitem on"><span>03</span><b>屏幕现在只听他的。</b><em>LIVE</em></div>
+        <div class="tvFlow" id="tvFlow">
+          <div class="tvWatch">
+            <div class="tvWitem"><span>01</span><b>他停在你昨晚删掉的那一句。</b><em>00:04</em></div>
+            <div class="tvWitem"><span>02</span><b>他往上翻了两页，没有出声。</b><em>00:11</em></div>
+            <div class="tvWitem on"><span>03</span><b>屏幕现在只听他的。</b><em>LIVE</em></div>
+          </div>
+          <div class="stChat" id="stChat"></div>
+          <div class="tvSpacer"></div>
         </div>
-        <div class="stChat" id="stChat"></div>
-        <div class="tvSpacer"></div>
-        <div class="tvEntry">
-          <div class="tvLabel">你可以说话，也可以自己拿回手机。</div>
-          <div class="tvRow"><input id="stInput" maxlength="80" placeholder="说一句软话，求他把手拿开…"><button id="stSend">求他</button></div>
-          <div class="tvExitRow"><button id="stExit">拿回手机</button></div>
-        </div>
+      </div>
+      <div class="tvEntry">
+        <div class="tvLabel">你可以说话，也可以自己拿回手机。</div>
+        <div class="tvRow"><input id="stInput" type="text" inputmode="text" enterkeyhint="send" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="80" placeholder="说一句软话，求他把手拿开…"><button id="stSend">求他</button></div>
+        <div class="tvExitRow"><button id="stExit">拿回手机</button></div>
       </div>
     </div>
 
@@ -2542,7 +2613,7 @@ setTimeout(dismiss,standalone?4000:4200);})();
         <div class="lkSpacer"></div>
         <div class="lkEntry">
           <div class="lkHint"><span>输入一句软话</span><span>23:47:09 / 他在等你</span></div>
-          <div class="lkRow"><input id="lsBegInput" type="text" maxlength="80" placeholder="说一句软话，求他先消气…"><button id="lsBegSend">哄他</button></div>
+          <div class="lkRow"><input id="lsBegInput" type="text" inputmode="text" enterkeyhint="send" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="80" placeholder="说一句软话，求他先消气…"><button id="lsBegSend">哄他</button></div>
           <div class="lkFoot">说错一句，警告会加深。<br>屏幕什么时候亮，不由你决定。</div>
         </div>
       </div>
@@ -7075,7 +7146,7 @@ function renderScreenPage(){
   $('scShareViewP').value=screenSet.shareViewP;$('scShareViewGap').value=screenSet.shareViewGap;$('scShareViewDayMax').value=screenSet.shareViewDayMax;$('scShareViewBarText').value=screenSet.shareViewBarText||'对方正在观看你的屏幕';
   $('scTestLock').onclick=function(){startLockScreen();};
   $('scTestShare').onclick=function(){startShareInvite('takeover');};
-  $('scTestView').onclick=function(){startShareView();};
+  $('scTestView').onclick=function(){startShareInvite('view');};
   $('scSaveAll').onclick=function(){
     screenSet.lockEnable=$('scLockEnable').checked?1:0;
     screenSet.lockP=Math.max(0,Math.min(100,parseFloat($('scLockP').value)||0));
@@ -7113,6 +7184,119 @@ function lsTaLine(){
   if(arr.length>1&&line===lsLastLine)line=arr[(arr.indexOf(line)+1)%arr.length];
   lsLastLine=line;return line;
 }
+var lastPanelH=0,mobileSyncRaf=0;
+function syncMobilePanels(){
+  var vv=window.visualViewport;
+  var h=Math.round(vv?vv.height:window.innerHeight);
+  var top=Math.round(vv?vv.offsetTop:0);
+  if(!(h>120))h=window.innerHeight;
+  if(!(top>=0))top=0;
+  var grew=!!(lastPanelH&&h>lastPanelH+80);
+  lastPanelH=h;
+  var lock=$('lockScreen');
+  if(lock&&lock.classList.contains('show')){
+    var fh=lock._fullH||window.innerHeight;
+    if((fh-h-top)>100)lock.classList.remove('kb-lift');
+    if(grew){lock.classList.remove('kb-lift');lock.classList.remove('kb-open');var lm0=document.querySelector('#lockScreen .lkMain');if(lm0)lm0.scrollTop=0;}
+    if(lock._syncH!==h||lock._syncTop!==top||!lock.style.height){
+      lock._syncH=h;lock._syncTop=top;
+      lock.style.setProperty('height',h+'px','important');
+      lock.style.setProperty('top',top+'px','important');
+      lock.style.setProperty('bottom','auto','important');
+      if(lock.classList.contains('kb-open')&&document.activeElement&&document.activeElement.id==='lsBegInput'){
+        setTimeout(scrollLockEntry,40);setTimeout(scrollLockEntry,180);
+      }
+    }
+  }
+  var st=$('shareTakeover');
+  if(st&&st.classList.contains('show')){
+    var sfh=st._fullH||window.innerHeight;
+    if((sfh-h-top)>100)st.classList.remove('kb-lift');
+    if(grew){st.classList.remove('kb-lift');st.classList.remove('kb-open');var tm0=document.querySelector('#shareTakeover .tvFlow');if(tm0)tm0.scrollTop=0;}
+    if(st._syncH!==h||st._syncTop!==top||!st.style.height){
+      st._syncH=h;st._syncTop=top;
+      st.style.setProperty('height',h+'px','important');
+      st.style.setProperty('top',top+'px','important');
+      st.style.setProperty('bottom','auto','important');
+      if(st.classList.contains('kb-open')&&document.activeElement&&document.activeElement.id==='stInput'){
+        setTimeout(scrollShareFlow,40);setTimeout(scrollShareFlow,180);
+      }
+    }
+  }
+}
+window.syncMobilePanels=syncMobilePanels;
+function scheduleMobileSync(){
+  if(mobileSyncRaf)return;
+  mobileSyncRaf=requestAnimationFrame(function(){mobileSyncRaf=0;syncMobilePanels();});
+}
+window.scheduleMobileSync=scheduleMobileSync;
+function releaseMobilePanel(el){
+  if(!el)return;
+  el.style.removeProperty('height');el.style.removeProperty('top');el.style.removeProperty('bottom');
+  el._syncH=null;el._syncTop=null;
+}
+function scrollLockEntry(){
+  var m=document.querySelector('#lockScreen .lkMain');
+  if(!m)return;
+  m.scrollTop=m.scrollHeight;
+}
+function scrollShareFlow(){
+  var m=document.querySelector('#shareTakeover .tvFlow');
+  if(!m)return;
+  m.scrollTop=m.scrollHeight;
+}
+function lockInputFocus(){
+  var lock=$('lockScreen');if(!lock)return;
+  if(!lock._fullH||lock._fullH<window.innerHeight)lock._fullH=Math.max(lock._fullH||0,window.innerHeight);
+  lock.classList.add('kb-open');
+  syncMobilePanels();
+  setTimeout(function(){syncMobilePanels();scrollLockEntry();},120);
+  setTimeout(function(){
+    syncMobilePanels();
+    var vv=window.visualViewport;var h=Math.round(vv?vv.height:window.innerHeight);var top=Math.round(vv?vv.offsetTop:0);
+    var fh=lock._fullH||window.innerHeight;
+    var coarse=window.matchMedia&&window.matchMedia('(pointer: coarse)').matches;
+    if(coarse&&(fh-h-top)<=100)lock.classList.add('kb-lift');
+    scrollLockEntry();
+  },320);
+}
+function lockInputBlur(){
+  setTimeout(function(){
+    var lock=$('lockScreen');
+    var ae=document.activeElement;
+    if(lock&&(ae===$('lsBegInput')||ae===$('lsBegSend')))return;
+    if(lock){lock.classList.remove('kb-open');lock.classList.remove('kb-lift');}
+    syncMobilePanels();
+    var m=document.querySelector('#lockScreen .lkMain');if(m)m.scrollTop=0;
+    if(lock&&!lock.classList.contains('show'))releaseMobilePanel(lock);
+  },180);
+}
+function shareInputFocus(){
+  var st0=$('shareTakeover');if(!st0)return;
+  if(!st0._fullH||st0._fullH<window.innerHeight)st0._fullH=Math.max(st0._fullH||0,window.innerHeight);
+  st0.classList.add('kb-open');
+  syncMobilePanels();
+  setTimeout(function(){syncMobilePanels();scrollShareFlow();},120);
+  setTimeout(function(){
+    syncMobilePanels();
+    var vv=window.visualViewport;var h=Math.round(vv?vv.height:window.innerHeight);var top=Math.round(vv?vv.offsetTop:0);
+    var fh=st0._fullH||window.innerHeight;
+    var coarse=window.matchMedia&&window.matchMedia('(pointer: coarse)').matches;
+    if(coarse&&(fh-h-top)<=100)st0.classList.add('kb-lift');
+    scrollShareFlow();
+  },320);
+}
+function shareInputBlur(){
+  setTimeout(function(){
+    var st=$('shareTakeover');
+    var ae=document.activeElement;
+    if(st&&(ae===$('stInput')||ae===$('stSend')))return;
+    if(st){st.classList.remove('kb-open');st.classList.remove('kb-lift');}
+    syncMobilePanels();
+    var m=document.querySelector('#shareTakeover .tvFlow');if(m)m.scrollTop=0;
+    if(st&&!st.classList.contains('show'))releaseMobilePanel(st);
+  },180);
+}
 function startLockScreen(){
   if(lockActive)return;
   var ng=$('notgood');if(ng)ng.classList.remove('show');
@@ -7133,6 +7317,9 @@ function startLockScreen(){
   var base=Math.max(1,parseInt(screenSet.lockDuration)||5)*60000;
   lockDeadline=Date.now()+Math.round(base*(0.55+Math.random()*1.9));
   ls.classList.add('show');
+  ls.classList.remove('kb-lift');ls.classList.remove('kb-open');ls._fullH=window.innerHeight;ls._syncH=null;ls._syncTop=null;
+  var lm1=document.querySelector('#lockScreen .lkMain');if(lm1)lm1.scrollTop=0;
+  syncMobilePanels();
   lsSay('ta','手机在我这儿。');
   lsSay('ta','想拿回去，就说点好听的。');
   lsSay('ta','我听着。');
@@ -7146,9 +7333,10 @@ function startLockScreen(){
 function endLockScreen(){
   if(!lockActive)return;
   lockActive=false;
+  var lbi=$('lsBegInput');if(lbi&&document.activeElement===lbi)lbi.blur();
   if(lockTimer){clearInterval(lockTimer);lockTimer=null;}
   if(lsElapsedTimer){clearInterval(lsElapsedTimer);lsElapsedTimer=null;}
-  var ls=$('lockScreen');if(ls){if(ls._clock){clearInterval(ls._clock);ls._clock=null;}ls.classList.remove('show');}
+  var ls=$('lockScreen');if(ls){if(ls._clock){clearInterval(ls._clock);ls._clock=null;}ls.classList.remove('show');releaseMobilePanel(ls);}
   var lw=$('lockWarn');if(lw)lw.classList.remove('show');
 }
 function lockWrong(){
@@ -7167,7 +7355,7 @@ function begUnlock(){
   if(!v){if(inp){inp.focus();}return;}
   if(Date.now()-lockBegLast<800)return;
   lockBegLast=Date.now();lockBegCount++;
-  lsSay('me',v);if(inp)inp.value='';
+  lsSay('me',v);if(inp){inp.value='';inp.focus({preventScroll:true});}
   var p=Math.max(0,Math.min(100,parseFloat(screenSet.begSuccess)||0));
   p=Math.min(95,p+Math.min(10,lockBegCount*2));
   if(Math.random()*100<p){endLockScreen();pushMsg({type:'sys',text:'你哄了他，他心软了，解锁了屏幕'});return;}
@@ -7196,23 +7384,28 @@ function stStep(){
   if(!shareActive)return;
   var icons=Array.prototype.slice.call(document.querySelectorAll('#stDesk .stIcon'));
   if(!icons.length)return;
-  if(stIdx>=icons.length){stIdx=0;stSay('ta','他把手机翻回最上面，又从头看了一遍。');}
+  if(stIdx>=icons.length){stIdx=0;}
   icons.forEach(function(el,i){el.classList.toggle('on',i===stIdx);});
   var el=icons[stIdx];var hand=$('stHand');
   if(hand&&el){hand.style.left=(el.offsetLeft+el.offsetWidth/2-17)+'px';hand.style.top=(el.offsetTop+el.offsetHeight/2-40)+'px';}
   stPreview(el.getAttribute('data-app'));
-  var lines=['他点开聊天记录，往上翻了几页。','他停在相册里，放大了一张照片。','他翻到日记，没继续往下划。','他打开信箱，看到你寄出的那封。','他翻着字卡，停在你写给他的那张。','他点开商店，看了看购物车。','他把通知声音调小了。','他回到同屏页，又点开了聊天。'];
-  stSay('ta',lines[stIdx%lines.length]);
   stIdx++;
 }
 function startShareTakeover(){
+  closeShareVideoInvite();
   var st=$('shareTakeover');if(!st)return;
+  stopShareView();stopShareCheck();
   stIdx=0;stBegCount=0;stLastBeg=0;stEnding=false;
   var c=$('stChat');if(c)c.innerHTML='';
   var icons=Array.prototype.slice.call(document.querySelectorAll('#stDesk .stIcon'));
   icons.forEach(function(el){el.classList.remove('on');});
   var inp=$('stInput');if(inp)inp.value='';
   st.classList.add('show');
+  st.classList.remove('kb-lift');st.classList.remove('kb-open');st._fullH=window.innerHeight;st._syncH=null;st._syncTop=null;
+  var tf1=document.querySelector('#shareTakeover .tvFlow');if(tf1)tf1.scrollTop=0;
+  syncMobilePanels();
+  stSay('ta','手机在我这儿。');
+  stSay('ta','想拿回去，就说点好听的。');
   function clock(){var d=new Date();var e=$('stClock');if(e)e.textContent=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);}
   clock();if(stClockTimer)clearInterval(stClockTimer);stClockTimer=setInterval(clock,10000);
   stStep();
@@ -7220,7 +7413,8 @@ function startShareTakeover(){
   stTimer=setInterval(stStep,Math.max(1500,(parseFloat(screenSet.shareReactGap)||3)*1000));
 }
 function stopShareTakeover(){
-  var st=$('shareTakeover');if(st)st.classList.remove('show');
+  var st=$('shareTakeover');
+  if(st){var sbi=$('stInput');if(sbi&&document.activeElement===sbi)sbi.blur();st.classList.remove('show');releaseMobilePanel(st);}
   if(stTimer){clearInterval(stTimer);stTimer=null;}
   if(stClockTimer){clearInterval(stClockTimer);stClockTimer=null;}
 }
@@ -7230,30 +7424,71 @@ function stBeg(){
   if(!v)return;
   if(Date.now()-stLastBeg<600)return;
   stLastBeg=Date.now();stBegCount++;
-  stSay('me',v);if(inp)inp.value='';
+  stSay('me',v);if(inp){inp.value='';inp.focus({preventScroll:true});}
   var replies=['别说话。','你越求，我越想看。','求我。','把手拿开。','安静一点。','你现在的样子，倒是很乖。'];
   stSay('ta',replies[Math.floor(Math.random()*replies.length)]);
   var stopP=Math.min(45,5+stBegCount*6);
   if(!stEnding&&Math.random()*100<stopP){stEnding=true;setTimeout(function(){if(!shareActive)return;stSay('ta','……行了。把手机拿回去。');setTimeout(function(){stopShare();},1200);},900);}
 }
+function closeShareVideoInvite(){
+  var v=$('shareVideoInvite');if(v)v.classList.remove('show');
+}
+function startShareVideoInvite(){
+  if(shareActive)return;if(lockActive)return;
+  var v=$('shareVideoInvite');if(!v)return;
+  pendingShareKind='view';
+  var av=$('sviAvatar');if(av)av.src=profile.taAvatar||'';
+  var nm=$('sviName');if(nm)nm.textContent=profile.taName||'TA';
+  var si=$('shareInvite');if(si)si.classList.remove('show');
+  var bw=$('siBackWarn');if(bw)bw.classList.remove('show');
+  v.classList.add('show');
+}
+function rejectShareView(){
+  closeShareVideoInvite();
+  var si=$('shareInvite');if(si)si.classList.remove('show');
+  var bw=$('siBackWarn');if(bw)bw.classList.remove('show');
+  pendingShareKind='takeover';
+  shareActive=false;shareViewActive=false;
+  pushMsg({type:'sys',text:'你拒绝了共享屏幕'});
+}
 function startShareInvite(kind){
   if(shareActive)return;if(lockActive)return;
   var si=$('shareInvite');if(!si)return;
   pendingShareKind=kind==='view'?'view':'takeover';
+  var isView=pendingShareKind==='view';
+  if(isView){startShareVideoInvite();return;}
   var av=$('siAvatar');if(av)av.src=profile.taAvatar;
   var nm=$('siName');if(nm)nm.textContent=profile.taName||'TA';
-  var tip=$('siTip'),call=$('siCall'),lb=$('siAcceptBtn')?$('siAcceptBtn').querySelector('.lb'):null;
+  var lb=$('siAcceptBtn')?$('siAcceptBtn').querySelector('.lb'):null;
   var hd=$('siHead'),sub=$('siSub');
-  if(pendingShareKind==='view'){
+  var type=$('siTypeText'),kicker=$('siKicker'),boxLabel=$('siBoxLabel'),boxText=$('siBoxText');
+  var acceptMain=$('siAcceptMain'),rejectMain=$('siRejectMain'),rejectSub=$('siRejectSub'),micro=$('siMicro');
+  if(isView){
+    if(type)type.textContent='共享屏幕请求 / SCREEN SHARE';
+    if(kicker)kicker.textContent='TA 想看看你的屏幕';
     if(hd)hd.textContent='屏幕借我看一下。';
-    if(sub)sub.innerHTML='不是商量。<br>他现在就要看。';
-    if(lb)lb.textContent='给他看';
+    if(sub)sub.innerHTML='他打来一个共享请求。<br>接听后，他只能看见你的屏幕。';
+    if(boxLabel)boxLabel.textContent='共享邀请 / 可以拒绝';
+    if(boxText)boxText.innerHTML='接听后，他看见的是你的屏幕。<br>你随时可以挂断。';
+    if(acceptMain)acceptMain.textContent='接听';
+    if(lb)lb.textContent='给他看屏幕';
+    if(rejectMain)rejectMain.textContent='挂断';
+    if(rejectSub)rejectSub.textContent='你拒绝了。';
+    if(micro)micro.textContent='屏幕是你的，接不接由你。';
   }else{
+    if(type)type.textContent='强制同屏请求 / FORCED MIRROR';
+    if(kicker)kicker.textContent='TA 要立刻查手机';
     if(hd)hd.textContent='把手机交出来。';
     if(sub)sub.innerHTML='不是商量。<br>他现在就要看。';
+    if(boxLabel)boxLabel.textContent='警告 / 这不是邀请';
+    if(boxText)boxText.innerHTML='拒绝，你试试。<br>紧急删除，你想知道后果吗？';
+    if(acceptMain)acceptMain.textContent='乖乖接受';
     if(lb)lb.textContent='把手机给他';
+    if(rejectMain)rejectMain.textContent='拒绝他';
+    if(rejectSub)rejectSub.textContent='你说了不。';
+    if(micro)micro.textContent='不管你怎么选，他都会记得。';
   }
-  var del=$('siDeleteBtn');if(del)del.style.display=pendingShareKind==='view'?'none':'block';
+  var del=$('siDeleteBtn');if(del){if(isView){del.style.setProperty('display','none','important');}else{del.style.removeProperty('display');}}
   var bw=$('siBackWarn');if(bw)bw.classList.remove('show');
   si.classList.add('show');
 }
@@ -7326,9 +7561,11 @@ function bindShareViewDrag(){
   });
 }
 function startShareView(){
+  closeShareVideoInvite();
   if(lockActive)return;
   if(shareActive&&!shareViewActive)return;
   var ov=$('shareViewOverlay');if(!ov)return;
+  stopShareTakeover();stopShareCheck();
   var si=$('shareInvite');if(si)si.classList.remove('show');
   var bar=$('shareBar');if(bar)bar.classList.remove('show');
   shareActive=true;shareViewActive=true;pendingShareKind='view';
@@ -7379,16 +7616,20 @@ function stopShareCheck(){
   if(shareCheckTimer){clearInterval(shareCheckTimer);shareCheckTimer=null;}
 }
 function acceptShare(){
+  closeShareVideoInvite();
   var si=$('shareInvite');if(si)si.classList.remove('show');
   var bw=$('siBackWarn');if(bw)bw.classList.remove('show');
   var view=pendingShareKind==='view';
+  stopShareCheck();
   shareActive=true;
   if(view){
+    stopShareTakeover();
     shareViewActive=true;
     var bar0=$('shareBar');if(bar0)bar0.classList.remove('show');
     startShareView();
     return;
   }
+  stopShareView();
   shareViewActive=false;
   var bar=$('shareBar');
   if(bar){var t=$('shareBarText');if(t)t.textContent=screenSet.shareBarText||'他正在翻你的手机';bar.classList.add('show');}
@@ -7411,6 +7652,7 @@ function showNotGood(reason){
   g.classList.add('show');
 }
 function rejectShare(){
+  closeShareVideoInvite();
   var si=$('shareInvite');if(si)si.classList.remove('show');
   var bw=$('siBackWarn');if(bw)bw.classList.remove('show');
   var wasView=pendingShareKind==='view';
@@ -7420,6 +7662,7 @@ function rejectShare(){
   setTimeout(function(){showNotGood('reject');},250);
 }
 function deleteShareAndLock(){
+  closeShareVideoInvite();
   var si=$('shareInvite');if(si)si.classList.remove('show');
   var bw=$('siBackWarn');if(bw)bw.classList.remove('show');
   var name=profile.taName||'TA';
@@ -7433,6 +7676,7 @@ function showShareBackWarn(){
   var bw=$('siBackWarn');if(bw)bw.classList.add('show');
 }
 function stopShare(){
+  closeShareVideoInvite();
   var wasView=shareViewActive;
   shareActive=false;shareViewActive=false;
   if(shareReactTimer){clearInterval(shareReactTimer);shareReactTimer=null;}
@@ -8345,7 +8589,16 @@ var __domReady=function(){
     if(addCan)addCan.onclick=function(){$('cpAddMask').classList.remove('show');};
     if($('plusBtn'))$('plusBtn').onclick=function(e){e.stopPropagation();if($('drawer').classList.contains('show'))closeDrawer();else openDrawer();};
     if($('lsBegSend'))$('lsBegSend').onclick=begUnlock;
-    if($('lsBegInput'))$('lsBegInput').addEventListener('keydown',function(e){if(e.key==='Enter')begUnlock();});
+    if($('lsBegSend'))$('lsBegSend').addEventListener('mousedown',function(e){e.preventDefault();});
+    if($('lsBegInput')){
+      $('lsBegInput').addEventListener('focus',lockInputFocus);
+      $('lsBegInput').addEventListener('blur',lockInputBlur);
+      $('lsBegInput').addEventListener('keydown',function(e){if(e.key==='Enter')begUnlock();});
+    }
+    if($('stInput')){
+      $('stInput').addEventListener('focus',shareInputFocus);
+      $('stInput').addEventListener('blur',shareInputBlur);
+    }
     if($('sendBtn'))$('sendBtn').onclick=send;
     if($('chatPhotoFile'))$('chatPhotoFile').onchange=sendChatPhotos;
     if($('msgInput'))$('msgInput').addEventListener('keydown',function(e){if(e.key==='Enter')send();});
@@ -8590,6 +8843,8 @@ var __domReady=function(){
     if($('lwBack'))$('lwBack').onclick=function(){var lw=$('lockWarn');if(lw)lw.classList.remove('show');var inp=$('lsBegInput');if(inp)inp.focus();};
     if($('lwBeg'))$('lwBeg').onclick=function(){var lw=$('lockWarn');if(lw)lw.classList.remove('show');begUnlock();};
     if($('siAcceptBtn'))$('siAcceptBtn').onclick=acceptShare;
+    if($('sviAccept'))$('sviAccept').onclick=acceptShare;
+    if($('sviReject'))$('sviReject').onclick=rejectShareView;
     if($('siDeleteBtn'))$('siDeleteBtn').onclick=deleteShareAndLock;
     if($('siBackBtn'))$('siBackBtn').onclick=showShareBackWarn;
     if($('siBackKnow'))$('siBackKnow').onclick=function(){var bw=$('siBackWarn');if(bw)bw.classList.remove('show');};
@@ -8598,6 +8853,7 @@ var __domReady=function(){
     if($('siRejectBtn'))$('siRejectBtn').onclick=rejectShare;
     if($('scBack'))$('scBack').onclick=stopShare;
     if($('stSend'))$('stSend').onclick=stBeg;
+    if($('stSend'))$('stSend').addEventListener('mousedown',function(e){e.preventDefault();});
     if($('stInput'))$('stInput').addEventListener('keydown',function(e){if(e.key==='Enter')stBeg();});
     if($('stExit'))$('stExit').onclick=stopShare;
     if($('stTakeBack'))$('stTakeBack').onclick=stopShare;
@@ -8900,6 +9156,11 @@ __initStore(function(){__bootApp();});
   window.__syncColorPickers=syncAll;
   window.__initColorPickers=init;
   if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init,{once:true});}else{init();}
+  if(window.visualViewport){
+    window.visualViewport.addEventListener('resize',function(){if(window.scheduleMobileSync)window.scheduleMobileSync();});
+    window.visualViewport.addEventListener('scroll',function(){if(window.scheduleMobileSync)window.scheduleMobileSync();});
+  }
+  window.addEventListener('resize',function(){if(window.scheduleMobileSync)window.scheduleMobileSync();});
   setInterval(syncAll,700);
 })();
 </script>
