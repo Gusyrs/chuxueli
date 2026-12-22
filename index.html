@@ -4106,7 +4106,10 @@ if(spark.msgCouponNeed==null)spark.msgCouponNeed=5;
 if(spark.msgCoupon==null)spark.msgCoupon=5;
 if(spark.taGap==null)spark.taGap=30;
 if(spark.taBuyP==null)spark.taBuyP=30;
+if(spark.streak==null||isNaN(parseInt(spark.streak,10)))spark.streak=0;
+spark.streak=parseInt(spark.streak,10)||0;
 save('zika_spark',spark);
+try{if(sparkRestoreMaxFromHistory()){updateSparkFloat();}}catch(e){}
 var sparkShop=load('zika_spark_shop',null);
 if(!Array.isArray(sparkShop)){sparkShop=[{id:'sp1',emoji:'🌸',name:'小花',price:10},{id:'sp2',emoji:'⭐',name:'星星',price:15},{id:'sp3',emoji:'❤️',name:'爱心',price:20},{id:'sp4',emoji:'🍀',name:'四叶草',price:25},{id:'sp5',emoji:'🎀',name:'蝴蝶结',price:30},{id:'sp6',emoji:'🧸',name:'小熊',price:40},{id:'sp7',emoji:'🍰',name:'蛋糕',price:50},{id:'sp8',emoji:'🌈',name:'彩虹',price:60}];save('zika_spark_shop',sparkShop);}
 var sparkOwned=load('zika_spark_owned',[]);
@@ -5603,19 +5606,56 @@ function sparkMarkSpeak(who){
   updateSparkFloat();
 }
 function sparkDayKey(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+function sparkParseDay(s){
+  if(s==null||s==='')return null;
+  if(typeof s==='number'||/^\d{10,13}$/.test(String(s).trim())){
+    var t=Number(s);if(!isFinite(t))return null;if(t>1e12)t=t;else t=t*1000;
+    var dn=new Date(t);if(isNaN(dn))return null;
+    return new Date(dn.getFullYear(),dn.getMonth(),dn.getDate());
+  }
+  var str=String(s).trim();
+  var m=str.match(/^(\d{4})[-\/\.](\d{1,2})[-\/\.](\d{1,2})/);
+  if(m)return new Date(+m[1],+m[2]-1,+m[3]);
+  var d=new Date(str);if(isNaN(d))return null;
+  return new Date(d.getFullYear(),d.getMonth(),d.getDate());
+}
+/* 从聊天记录/日记动态里找回历史最高的“连续 N 天”，防止天数被误清 */
+function sparkRestoreMaxFromHistory(force){
+  try{
+    if(!spark||!spark.adopted)return false;
+    var resetTs=parseInt(load('zika_spark_reset_ts',0))||0;
+    var max=0;
+    function scan(list){
+      if(!Array.isArray(list))return;
+      for(var i=0;i<list.length;i++){
+        var it=list[i];if(!it)continue;
+        var txt=typeof it==='string'?it:(typeof it.text==='string'?it.text:'');
+        if(!txt)continue;
+        var t=Number(it.time||0);
+        if(resetTs&&(!t||t<resetTs))continue;
+        var mm=txt.match(/连续\s*(\d+)\s*天/);
+        if(mm){var n=parseInt(mm[1],10)||0;if(n>max)max=n;}
+      }
+    }
+    scan(chatHistory);scan(diaryEvents);
+    var cur=parseInt(spark.streak,10)||0;
+    if(max>cur){spark.streak=max;save('zika_spark',spark);return true;}
+    return false;
+  }catch(e){return false;}
+}
 function sparkCheckAndAward(){
   if(!spark.adopted)return;
   if(!spark.meToday||!spark.taToday)return;
   var today=sparkDayKey();
   if(spark.lastFireDay===today)return;
   var gained=0;
-  if(!spark.lastFireDay){spark.streak=1;}
+  if(!spark.lastFireDay){spark.streak=Math.max(1,parseInt(spark.streak,10)||0);}
   else{
-    var last=new Date(spark.lastFireDay+'T00:00:00');
-    var now=new Date(today+'T00:00:00');
-    var diff=Math.round((now-last)/(24*60*60*1000));
-    if(diff===1){spark.streak=(spark.streak||0)+1;}
-    else{spark.streak=1;}
+    var last=sparkParseDay(spark.lastFireDay);
+    var now=sparkParseDay(today);
+    var diff=(last&&now)?Math.round((now-last)/86400000):NaN;
+    /* 只有“昨天也点过”才 +1；日期读不出、手机时间回拨、中间漏签，都保留已有点燃天数，不再归零 */
+    if(diff===1){spark.streak=(parseInt(spark.streak,10)||0)+1;}
   }
   spark.lastFireDay=today;
   gained+=Math.max(0,parseInt(spark.dailyCoupon)||0);
@@ -8301,13 +8341,13 @@ function resetFavData(){favorites=[];save('zika_favorites',favorites);saveSel={}
 function resetMomentsData(){moments=[];save('zika_moments',moments);ms._todayKey='';ms._todayCount=0;save('zika_moment_settings',ms);renderMoments();}
 function resetMailData(){convs=[];save('zika_mail_convs',convs);mailDaily={day:mailTodayKey(),count:0};save('zika_mail_daily',mailDaily);mailProactive={nextAt:Date.now()+mailRandMs(mailSet.proactiveMin,mailSet.proactiveMax)};save('zika_mail_proactive',mailProactive);renderMail();}
 function resetDiaryData(){diaryList=[];save('zika_diary',diaryList);diaryEvents=[];save('zika_diary_events',diaryEvents);renderDiary();renderDiaryTips();}
-function resetSparkData(){spark={adopted:false,name:'',callMe:'',callTa:'',floatOn:1,streak:0,lastFireDay:'',meToday:false,taToday:false,lastDayKey:'',coupon:0,dailyCoupon:10,weekCoupon:20,msgCouponNeed:5,msgCoupon:5,taGap:30,taBuyP:30,meSpoke:0,taSpoke:0};save('zika_spark',spark);sparkOwned=[];save('zika_spark_owned',sparkOwned);updateSparkFloat();if($('sparkPage').classList.contains('show'))renderSparkPage();}
+function resetSparkData(){save('zika_spark_reset_ts',Date.now());spark={adopted:false,name:'',callMe:'',callTa:'',floatOn:1,streak:0,lastFireDay:'',meToday:false,taToday:false,lastDayKey:'',coupon:0,dailyCoupon:10,weekCoupon:20,msgCouponNeed:5,msgCoupon:5,taGap:30,taBuyP:30,meSpoke:0,taSpoke:0};save('zika_spark',spark);sparkOwned=[];save('zika_spark_owned',sparkOwned);updateSparkFloat();if($('sparkPage').classList.contains('show'))renderSparkPage();}
 function resetScreenData(){screenSet={lockEnable:1,lockP:15,lockGap:60,lockDayMax:3,lockDuration:5,begSuccess:18,shareEnable:1,shareP:12,shareGap:60,shareDayMax:3,shareRejectLockP:60,shareReactGap:3,shareBarText:'他正在翻你的手机'};save('zika_screen_set',screenSet);screenStat={lastLockTs:0,lastShareTs:0,lockCountDay:0,shareCountDay:0,dayKey:''};save('zika_screen_stat',screenStat);endLockScreen();stopShare();if($('screenPage').classList.contains('show'))renderScreenPage();}
 function resetCardsData(){replyCards=DC.slice();save('zika_reply_cards',replyCards);statusPool=DS.slice();save('zika_status_pool',statusPool);patMeCards=DP_ME.slice();save('zika_pat_me',patMeCards);patTaCards=DP_TA.slice();save('zika_pat_ta',patTaCards);checkCards=DCHK.slice();save('zika_check_cards',checkCards);checkAskCards=DCHKASK.slice();save('zika_check_ask',checkAskCards);stickers=[];save('zika_stickers',stickers);cpGroupsStore={reply:[],status:[],patMe:[],patTa:[],check:[],checkAsk:[]};save('zika_cp_groups',cpGroupsStore);normalizeAllCards();clearAllNoteCache();renderCp();refreshStatus();}
 function resetShopData(){wallet={balance:500};save('zika_shop_wallet',wallet);taWallet=JSON.parse(JSON.stringify(TA_WALLET_DEFAULT));save('zika_ta_wallet',taWallet);cart=[];save('zika_shop_cart',cart);buyLog=[];save('zika_shop_buylog',buyLog);giveLog=[];save('zika_shop_givelog',giveLog);renderWallet();renderTaWallet();}
 function resetLocData(){locList=[];save('zika_loc_list',locList);if(cpTab==='loc')renderLocTab();}
 function resetWidgetsData(){homeBeauty.pages.forEach(function(p){p.widgets=[];});widgets=homeBeauty.pages[homeBeauty.curPage].widgets;save('zika_home_beauty',homeBeauty);try{save('zika_widgets',[]);}catch(e){}renderPagesStructure();renderWgManageList();}
-var ZIKA_KEYS=['zika_status_pool','zika_chat_history','zika_reply_cards','zika_probs','zika_pat_me','zika_pat_ta','zika_check_cards','zika_check_ask','zika_stickers','zika_favorites','zika_beauty','zika_home_beauty','zika_moments','zika_moment_settings','zika_mail_convs','zika_mail_set','zika_mail_proactive','zika_mail_daily','zika_shop_goods','zika_shop_wallet','zika_ta_wallet','zika_mail_sticker_recent','zika_shop_cart','zika_shop_buylog','zika_shop_givelog','zika_shop_set','zika_cp_groups','zika_profile','zika_status_current','zika_unread','zika_diary','zika_diary_set','zika_diary_stickers','zika_diary_events','zika_spark','zika_spark_shop','zika_spark_owned','zika_screen_set','zika_screen_stat','zika_loc_list','zika_fine_set','zika_widgets','zika_call_state','zika_share_view_state','zika_blocks','zika_av_style','zika_av_size'];
+var ZIKA_KEYS=['zika_status_pool','zika_chat_history','zika_reply_cards','zika_probs','zika_pat_me','zika_pat_ta','zika_check_cards','zika_check_ask','zika_stickers','zika_favorites','zika_beauty','zika_home_beauty','zika_moments','zika_moment_settings','zika_mail_convs','zika_mail_set','zika_mail_proactive','zika_mail_daily','zika_shop_goods','zika_shop_wallet','zika_ta_wallet','zika_mail_sticker_recent','zika_shop_cart','zika_shop_buylog','zika_shop_givelog','zika_shop_set','zika_cp_groups','zika_profile','zika_status_current','zika_unread','zika_diary','zika_diary_set','zika_diary_stickers','zika_diary_events','zika_spark','zika_spark_shop','zika_spark_owned','zika_screen_set','zika_screen_stat','zika_loc_list','zika_fine_set','zika_widgets','zika_call_state','zika_share_view_state','zika_blocks','zika_av_style','zika_av_size','zika_spark_reset_ts'];
 function updateStoreInfo(){
   var el=$('storeInfoLine');if(!el)return;
   var used=0;
