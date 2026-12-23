@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- 初雪里 · 构建 2026-12-23 · 信件三点版 · build-A7K3 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -772,6 +773,7 @@ input,textarea,select,[contenteditable]{-webkit-user-select:text;-moz-user-selec
 .letterTag.ta{background:transparent;color:#b1a18a;border:0}
 .letterActs{display:flex;gap:10px;font-size:11px;color:#111}
 .letterActs span{cursor:pointer;border:0;border-radius:0;padding:0;background:transparent;color:#aaa;font-size:10px;text-decoration:underline;text-underline-offset:3px}
+.letterActs .letterMoreBtn{text-decoration:none;letter-spacing:1px;font-size:13px;line-height:1;padding:0 3px}
 .letterTo{font-size:13px;font-weight:600;color:#111;margin-bottom:4px}
 .letterGreet{font-size:11px;color:#666;margin-bottom:7px}
 .letterBody{font-size:13px;line-height:1.65;white-space:pre-wrap;word-break:break-word;color:#111}
@@ -6892,6 +6894,20 @@ function saveMailEditor(){
   if(ci>=0)openConv(ci);else renderMail();
 }
 
+function openLetterMenu(cv,m){
+  var mask=document.createElement('div');mask.className='mMenuMask';
+  var box=document.createElement('div');box.className='mMenuBox';
+  var e1=document.createElement('div');e1.className='mMenuItem';e1.textContent='修改';
+  e1.onclick=function(){mask.remove();openMailEditor(cv,m);};
+  var e2=document.createElement('div');e2.className='mMenuItem danger';e2.textContent='删除';
+  e2.onclick=function(){mask.remove();showConfirm('删除这一封','删除后不可恢复，确定删除？',function(){var mi2=cv.msgs.indexOf(m);if(mi2>=0)cv.msgs.splice(mi2,1);if(!cv.msgs.length){var ci2=convs.indexOf(cv);if(ci2>=0)convs.splice(ci2,1);}save('zika_mail_convs',convs);var ci3=convs.indexOf(cv);if(ci3>=0)openConv(ci3);else renderMail();});};
+  box.appendChild(e1);box.appendChild(e2);
+  var cancel=document.createElement('div');cancel.className='mMenuCancel';cancel.textContent='取消';
+  cancel.onclick=function(){mask.remove();};
+  mask.appendChild(box);mask.appendChild(cancel);
+  mask.onclick=function(e){if(e.target===mask)mask.remove();};
+  document.body.appendChild(mask);
+}
 function makeLetterCard(cv,mi,m){
   var openSkin=(mailSet&&['A','B','C','D'].indexOf(mailSet.skin)>=0)?mailSet.skin:'A';
   var card=document.createElement('div');card.className='letterCard L1 open-'+openSkin;
@@ -6899,10 +6915,9 @@ function makeLetterCard(cv,mi,m){
   var top=document.createElement('div');top.className='letterTop';
   var tag=document.createElement('div');tag.className='letterTag '+(m.from==='me'?'me':'ta');tag.textContent=tagText(m,mi);
   var lacts=document.createElement('div');lacts.className='letterActs';
-  var lEdit=document.createElement('span');lEdit.textContent='修改';
-  lEdit.onclick=function(){openMailEditor(cv,m);};
-  var lDel=document.createElement('span');lDel.className='delL';lDel.textContent='删除';lDel.onclick=function(){showConfirm('删除这一封','删除后不可恢复，确定删除？',function(){var mi2=cv.msgs.indexOf(m);if(mi2>=0)cv.msgs.splice(mi2,1);if(!cv.msgs.length){var ci2=convs.indexOf(cv);if(ci2>=0)convs.splice(ci2,1);}save('zika_mail_convs',convs);var ci3=convs.indexOf(cv);if(ci3>=0)openConv(ci3);else renderMail();});};
-  lacts.appendChild(lEdit);lacts.appendChild(lDel);top.appendChild(tag);top.appendChild(lacts);card.appendChild(top);
+  var lMore=document.createElement('span');lMore.className='letterMoreBtn';lMore.textContent='···';lMore.setAttribute('role','button');
+  lMore.onclick=function(e){e.stopPropagation();openLetterMenu(cv,m);};
+  lacts.appendChild(lMore);top.appendChild(tag);top.appendChild(lacts);card.appendChild(top);
   var to=document.createElement('div');to.className='letterTo';to.textContent='致 '+toName(m)+'：';card.appendChild(to);
   var greet=document.createElement('div');greet.className='letterGreet';greet.textContent='见字如面，一切皆好。';card.appendChild(greet);
   var bd=document.createElement('div');bd.className='letterBody';bd.textContent=m.text||'';card.appendChild(bd);
